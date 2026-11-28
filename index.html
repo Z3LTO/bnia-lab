@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Mode clair (par défaut) : blanc pur, épuré. Mode sombre : data-mode="sombre" sur <html>. */
-:root{color-scheme:light;--brume:#E9EDF1;--blanc:#FFFFFF;--ecran:#FFFFFF;--encre:#0B1015;--gris:#56626C;--trait:#D8DEE4;--menthe:#2EE6A6;--vert:#0A8F63;--violet:#7B6CFF;--bleu:#5BC0FF;--bulle:#F1F3F5;--nuit:#0B1015;
-  --plein:#0B1015;--plein-ink:#FFFFFF;--halo:radial-gradient(520px 420px at 78% 38%,#2EE6A659,transparent 70%),radial-gradient(460px 380px at 92% 85%,#7B6CFF47,transparent 70%),radial-gradient(420px 360px at 8% 95%,#5BC0FF4D,transparent 70%);--bord:0 0 0 1px #DCE1E7,0 1px 2px #0B10150A;--notif:#FFFFFFF2;--notif-ombre:0 14px 30px -14px #0B101540;--vit:#DFE4EA;--pr-bg:#0B1015;--pr-ink:#FFFFFF;--pr-lead:#A9B6BF;--pr-carte:#1A2129;--pr-carte-ink:#F4F5F7}
+:root{color-scheme:light;--brume:#DDE1E5;--blanc:#FFFFFF;--ecran:#FFFFFF;--encre:#0B1015;--gris:#56626C;--trait:#CBD1D7;--menthe:#2EE6A6;--vert:#0A8F63;--violet:#7B6CFF;--bleu:#5BC0FF;--bulle:#F1F3F5;--nuit:#0B1015;
+  --plein:#0B1015;--plein-ink:#FFFFFF;--halo:radial-gradient(520px 420px at 78% 38%,#2EE6A659,transparent 70%),radial-gradient(460px 380px at 92% 85%,#7B6CFF47,transparent 70%),radial-gradient(420px 360px at 8% 95%,#5BC0FF4D,transparent 70%);--bord:0 0 0 1px #D2D7DC,0 2px 6px #0B10150F;--notif:#FFFFFFF2;--notif-ombre:0 14px 30px -14px #0B101540;--vit:#D3D8DD;--pr-bg:#0B1015;--pr-ink:#FFFFFF;--pr-lead:#A9B6BF;--pr-carte:#1A2129;--pr-carte-ink:#F4F5F7}
 :root[data-mode=sombre]{color-scheme:dark;--brume:#07080B;--blanc:#141B22;--ecran:#141B22;--encre:#F4F5F7;--gris:#A9B6BF;--trait:#2A3540;--vert:#2EE6A6;--bulle:#222C36;--nuit:#07080B;
   --plein:#2EE6A6;--plein-ink:#07080B;--halo:radial-gradient(520px 420px at 78% 38%,#2EE6A640,transparent 70%),radial-gradient(460px 380px at 92% 85%,#7B6CFF40,transparent 70%),radial-gradient(420px 360px at 8% 95%,#5BC0FF2E,transparent 70%);--bord:none;--notif:#1C2630EE;--notif-ombre:0 14px 30px -12px #000;--vit:#0E141A;--pr-bg:#2EE6A6;--pr-ink:#07080B;--pr-lead:#0B3B2C;--pr-carte:#07080B;--pr-carte-ink:#F4F5F7}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -89,7 +89,7 @@ h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;col
 .carte:hover{transform:translateY(-3px)}
 .carte[aria-pressed=true],.carte[aria-pressed=true]:hover{box-shadow:inset 0 0 0 2px var(--c,var(--menthe)),0 0 40px -12px var(--c,var(--menthe))}
 .carte .hd{display:flex;align-items:center;gap:14px}
-.carte .hd b{display:block;font-size:21px;font-weight:700}
+.carte .hd b{display:block;font-size:21px;font-weight:700;color:var(--encre)}
 .carte .hd span{font-size:15px;color:var(--gris)}
 .carte p{font-size:16px;color:var(--gris)}
 .note{margin-top:18px;font-size:15px;color:var(--gris)}
