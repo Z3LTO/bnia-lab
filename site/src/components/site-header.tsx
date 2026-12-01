@@ -12,7 +12,7 @@ const NAV = [
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`text-[19px] font-semibold tracking-[-0.03em] ${className}`}>
-      bnia<span className="text-accent">.</span>lab
+      bn<span className="text-accent">IA</span>
     </Link>
   );
 }

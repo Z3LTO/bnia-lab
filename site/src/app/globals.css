@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* bnia.lab — sobre et premium : fond encre, texte ivoire, un seul accent */
+/* bnIA — sobre et premium : fond encre, texte ivoire, un seul accent */
 :root {
   --background: #0c0c0e;
   --foreground: #f2f1ec;

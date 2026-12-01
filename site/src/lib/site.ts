@@ -1,4 +1,4 @@
-// Réglages du site bnia.lab — à compléter ici, une seule fois.
+// Réglages du site bnIA — à compléter ici, une seule fois.
 
 /** Adresse mail pro. Laisser vide tant qu'elle n'existe pas : le site renvoie alors vers Instagram. */
 export const CONTACT_EMAIL = "";
