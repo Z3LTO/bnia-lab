@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, LEGAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Mentions légales · bnia.lab",
+  title: "Mentions légales · bnIA",
   robots: { index: false },
 };
 
@@ -21,7 +21,7 @@ export default function MentionsLegales() {
       <h1 className="mb-10 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">Mentions légales</h1>
 
       <Block title="Éditeur du site">
-        <p><span className="text-foreground">Nom commercial :</span> bnia.lab</p>
+        <p><span className="text-foreground">Nom commercial :</span> bnIA</p>
         <p><span className="text-foreground">Responsable :</span> {LEGAL.responsable}, {LEGAL.statut}</p>
         <p><span className="text-foreground">SIRET :</span> {LEGAL.siret}</p>
         <p><span className="text-foreground">Adresse :</span> {LEGAL.adresse}</p>
@@ -35,7 +35,7 @@ export default function MentionsLegales() {
       </Block>
 
       <Block title="Propriété intellectuelle">
-        <p>Les textes, visuels et éléments graphiques de ce site sont la propriété de bnia.lab, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+        <p>Les textes, visuels et éléments graphiques de ce site sont la propriété de bnIA, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
         <p>Les sites vitrines présentés dans la rubrique « Réalisations » sont des démonstrations : les entreprises qui y figurent sont fictives.</p>
       </Block>
 

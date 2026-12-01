@@ -150,7 +150,7 @@ export default function Home() {
               <span className="text-soft">Plus de temps pour votre métier.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-soft">
-              bnia.lab conçoit des sites, des applications et des assistants IA sur mesure pour les artisans, les TPE et les PME.
+              bnIA conçoit des sites, des applications et des assistants IA sur mesure pour les artisans, les TPE et les PME.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <a href={contactHref} {...external} className="btn-primary group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium">
@@ -355,7 +355,7 @@ export default function Home() {
           <Reveal delay={0.08}>
             <div className="space-y-5 text-lg leading-relaxed text-soft">
               <p>
-                Derrière bnia.lab, il y a Benjamin. Avant de développer des outils, il a travaillé dans l&apos;immobilier en région parisienne, dans l&apos;industrie et dans le matériel médical.
+                Derrière bnIA, il y a Benjamin. Avant de développer des outils, il a travaillé dans l&apos;immobilier en région parisienne, dans l&apos;industrie et dans le matériel médical.
               </p>
               <p>
                 C&apos;est ce qui guide chaque projet : comprendre comment vous travaillez vraiment, puis construire un outil simple, que votre équipe a envie d&apos;utiliser.
