@@ -1495,10 +1495,10 @@ async function choosePlanOnline(pl){
     let code='';try{code=error&&error.context&&(await error.context.json()).erreur}catch(e){}
     if(code!=='paiement_non_configure'){toast('Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant.');return}
   }
-  const txt=pl.prix?`Le paiement en ligne n’est pas encore activé. Pendant la phase de test, la formule ${pl.nom} est activée gratuitement.`:'Les relances, l’estimation URSSAF et Factur-X ne seront plus disponibles.';
+  const txt=pl.prix?`Le paiement en ligne n’est pas encore ouvert. Sur un compte de test, la formule ${pl.nom} s’active gratuitement ; sinon, vous serez prévenu dès l’ouverture.`:'Les relances, l’estimation URSSAF et Factur-X ne seront plus disponibles.';
   confirmBox(`Passer en ${pl.nom} ?`,txt,`Choisir ${pl.nom}`,async()=>{
     const {error}=await sb.rpc('tampon_choisir_formule_test',{p_formule:pl.id});
-    if(error){toast('Changement impossible : '+(/paiement/.test(error.message)?'votre abonnement se gère depuis « Gérer mon abonnement ».':'réessayez plus tard.'));return}
+    if(error){toast(/pas encore ouvert/.test(error.message)?'Les formules payantes ouvrent bientôt. En attendant, profitez de votre essai gratuit.':'Changement impossible : '+(/paiement/.test(error.message)?'votre abonnement se gère depuis « Gérer mon abonnement ».':'réessayez plus tard.'));return}
     await refreshPlan();log(`Formule ${pl.nom} choisie`);renderSet();toast(`Formule ${pl.nom} activée`)});
 }
 async function openPortal(){
