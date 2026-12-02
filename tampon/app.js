@@ -93,7 +93,7 @@ const PAYS=[{id:'FR',nom:'France'},{id:'BE',nom:'Belgique',off:1},{id:'CH',nom:'
 const STATUTS=[{id:'micro',nom:'Auto-entrepreneur',info:'Micro-entreprise'},{id:'ei',nom:'Entreprise individuelle',info:'À mon nom, au réel'},{id:'societe',nom:'Société',info:'SARL, EURL, SAS, SASU…'},{id:'nsp',nom:'Je ne sais pas',info:'Tampon vous aidera à le retrouver'}];
 const METIERS=[{id:'artisan',nom:'Artisan ou bâtiment'},{id:'commerce',nom:'Commerce'},{id:'services',nom:'Services'},{id:'conseil',nom:'Conseil ou profession libérale'},{id:'immo',nom:'Immobilier'},{id:'resto',nom:'Restauration'},{id:'autre',nom:'Autre'}];
 const TVA=[{id:'oui',nom:'Oui',info:'Mes factures affichent un montant HT et TTC'},{id:'non',nom:'Non',info:'J’écris « TVA non applicable » sur mes factures'},{id:'nsp',nom:'Je ne sais pas'}];
-const OUTILS=[{id:'mail',nom:'Mes emails',info:'Gmail ou Outlook'},{id:'agenda',nom:'Mon agenda',info:'Google Agenda ou Outlook'},{id:'docs',nom:'Mes documents',info:'Google Drive ou OneDrive'}];
+const OUTILS=[{id:'mail',nom:'Mes emails',info:'Gmail ou Outlook'},{id:'agenda',nom:'Mon agenda',info:'Google Agenda ou Outlook'},{id:'docs',nom:'Mes documents',info:'Google Drive ou OneDrive'},{id:'banque',nom:'Mon compte bancaire',info:'Prochainement. Pour voir qui a payé. Aucun virement possible.'}];
 const ACTIVITES_URSSAF=[
   {id:'vente',nom:'Vente de marchandises (BIC)',taux:12.3,plafond:203100},
   {id:'bic',nom:'Prestations commerciales ou artisanales (BIC)',taux:21.2,plafond:83600},
@@ -234,7 +234,7 @@ const TRIAL_DAYS=14;
 const PLANS=[
   {id:'decouverte',nom:'Découverte',prix:0,asks:20,f:[],pts:['Factures et devis conformes','Rappels des dates limites','Export comptable','20 demandes par mois à l’assistant']},
   {id:'essentiel',nom:'Essentiel',prix:12,asks:300,f:['relances','urssaf','facturx'],pts:['Tout Découverte','Relances prêtes à envoyer','Estimation URSSAF','Facture électronique Factur-X','300 demandes par mois à l’assistant']},
-  {id:'complet',nom:'Complet',prix:25,asks:1000,f:['relances','urssaf','facturx','outils'],pts:['Tout Essentiel','Assistant branché sur vos emails et votre agenda (bientôt)','Installation avec vous','1 000 demandes par mois à l’assistant']},
+  {id:'complet',nom:'Complet',prix:25,asks:1000,f:['relances','urssaf','facturx','outils'],pts:['Tout Essentiel','Assistant branché sur vos emails et votre agenda (bientôt)','Connexion à votre banque (prochainement)','Installation avec vous','1 000 demandes par mois à l’assistant']},
 ];
 function trialLeft(p){if(!p||p.plan!=='essai')return -1;return Math.max(0,TRIAL_DAYS-daysBetween(p.trialStart||iso(today()),iso(today())))}
 function planId(p){if(!p)return 'decouverte';if(p.plan==='essai')return trialLeft(p)>0?'complet':'decouverte';return PLANS.some(x=>x.id===p.plan)?p.plan:'decouverte'}
@@ -453,7 +453,7 @@ function reply(q){
   if(/électronique|electronique|2027|factur-x|plateforme/.test(l))return {x:'Depuis le 1er septembre 2026, vous devez pouvoir recevoir des factures électroniques ; à partir du 1er septembre 2027, vous devrez aussi les émettre via une plateforme agréée. Tampon ajoute déjà les nouvelles mentions et produit vos factures au format Factur-X. Regardez la liste de contrôle dans Réglages.'};
   if(/rang|class|justif|ticket|reçu/.test(l))return {x:'Dans Documents, touchez « Scanner une facture reçue » et prenez la photo : je lis le fournisseur, la date, le montant et la TVA, vous vérifiez, puis vous enregistrez.'};
   if(/devis/.test(l))return {x:'Dites-moi pour qui, combien et pour quoi. Par exemple : « devis de 1 200 € pour Mme Durand, pose de parquet ».'};
-  return {x:'Pour l’instant, je sais préparer une facture ou un devis, vous dire qui ne vous a pas payé, estimer vos cotisations URSSAF et donner vos prochaines dates limites. Bientôt, je pourrai aussi lire vos emails et votre agenda.'};
+  return {x:'Pour l’instant, je sais préparer une facture ou un devis, vous dire qui ne vous a pas payé, estimer vos cotisations URSSAF et donner vos prochaines dates limites. Bientôt, je pourrai aussi lire vos emails et votre agenda, et prochainement votre banque.'};
 }
 let lastAnswer=null;
 function ask(q){if(!q.trim())return;const p=P();const lim=planOf(p).asks;q=q.slice(0,500);
