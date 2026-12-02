@@ -7,11 +7,14 @@ import { SiteHeader, Logo } from "@/components/site-header";
 import { asset, contactHref, CONTACT_EMAIL, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  manifest: "/bnia-lab/site.webmanifest",
+  appleWebApp: { title: "bnIA" },
   title: "bnIA — Sites, applications et intégration IA à La Rochelle",
   description:
     "bnIA conçoit des sites web, des applications métier et des assistants IA sur mesure pour les artisans, TPE et PME, autour de La Rochelle et à distance.",
   icons: {
-    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0E10'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23FF4D00'/%3E%3C/svg%3E",
+    icon: [{ url: "/bnia-lab/bnia-32.png", sizes: "32x32", type: "image/png" }],
+    apple: [{ url: "/bnia-lab/bnia-apple-180.png", sizes: "180x180" }],
   },
   openGraph: {
     title: "bnIA — Sites, applications et intégration IA",
