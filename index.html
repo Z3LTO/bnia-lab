@@ -176,6 +176,21 @@ footer a{margin-left:20px}
 .gainh{font-size:14px;font-weight:600;color:var(--vert)}
 .real.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:600px){.gl{grid-template-columns:1fr 70px 70px;padding:12px 14px;font-size:15px}.real.quatre{grid-template-columns:1fr}}
+.gl{font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+.aussi.quatre,.real.quatre,section .vitrines{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scrollbar-width:none}
+.aussi.quatre::-webkit-scrollbar,.real.quatre::-webkit-scrollbar,.vitrines::-webkit-scrollbar{display:none}
+.aussi.quatre>*,.real.quatre>*,section .vitrines>*{flex:0 0 84%;scroll-snap-align:start}
+.offre{padding:22px}
+.glisse{display:block}
+.scene{display:none}
+.reel-in .lead{font-size:17px}
+.etapes{grid-template-columns:1fr 1fr!important;gap:22px 14px;margin-top:30px}
+.etapes li{padding-top:52px}.etapes li::before{width:40px;height:40px;font-size:18px}.etapes li::after{display:none}
+.etapes p{font-size:15px}.etapes em{display:none}
+.gh{font-size:12px}
+}
+.glisse{display:none;font-size:14px;color:var(--gris);margin-top:4px}
 .aussi.quatre{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
 a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hover{transform:translateY(-4px)}
 .outils{margin:34px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;max-width:860px}
@@ -301,7 +316,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <a class="logo" href="#" aria-label="bnIA, accueil">bn<i>ia</i></a>
   <ul>
     <li><a href="#offre">Ce qu'on fait</a></li>
-    <li><a href="#equipe">Les agents</a></li>
+    <li><a href="#demo">Les agents</a></li>
     <li><a href="#aussi">Sites et applis</a></li>
     <li><a href="#real">Réalisations</a></li>
     <li><a href="#etapes">Comment ça se passe</a></li>
@@ -317,7 +332,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <div>
     <p class="sur">Accompagnement IA · La Rochelle</p>
     <h1>Passez à l'IA <em>sans vous perdre.</em></h1>
-    <p class="lead">On accompagne les entrepreneurs dans leur transition vers l'IA : des agents qui prennent vos tâches répétitives, des sites et des applications sur mesure, une prospection ciblée et une communication sur vos réseaux qui tournent toutes seules. Vous gagnez du temps dès les premières semaines, et vous validez tout.</p>
+    <p class="lead">Agents IA, sites et applis sur mesure, prospection et réseaux sociaux automatisés : on vous fait gagner du temps chaque semaine. Vous validez tout.</p>
     <div class="cta">
       <a class="btn clair" href="#contact">Demander un audit gratuit</a>
       <a class="btn verre" href="#offre">Voir ce qu'on fait</a>
@@ -346,30 +361,31 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 
 <section id="offre"><div class="wrap">
   <h2>Ce qu'on fait pour vous</h2>
-  <p class="lead">Quatre métiers, un seul interlocuteur. On commence par ce qui vous fait gagner le plus, et on ajoute le reste quand vous voulez.</p>
+  <p class="lead">Quatre métiers, un seul interlocuteur.</p>
+  <p class="glisse">Faites glisser →</p>
   <div class="aussi quatre">
     <a class="offre" href="#demo" style="--c:var(--vert)">
       <span class="gain">Du temps, tous les jours</span>
       <h3>Des agents IA</h3>
-      <ul><li>Mails, devis, relances, agenda</li><li>Ils travaillent jour et nuit</li><li>Ils préparent, vous validez</li></ul>
+      <ul><li>Mails, devis, relances, agenda</li><li>Ils préparent, vous validez</li></ul>
       <p class="ex"><b>Voir un agent travailler →</b></p>
     </a>
     <a class="offre" href="#aussi" style="--c:var(--bleu)">
       <span class="gain">Des outils à votre mesure</span>
       <h3>Sites, applications, extensions et logiciels</h3>
-      <ul><li>Un site qui attire des clients</li><li>Une appli métier, sur ordinateur et téléphone</li><li>Une extension de navigateur qui vous fait gagner des clics</li></ul>
+      <ul><li>Un site qui attire des clients</li><li>Une appli métier, sur ordinateur et téléphone</li></ul>
       <p class="ex"><b>Exemple réel :</b> Tampon, en ligne sur tampon.bnia.fr</p>
     </a>
     <div class="offre" style="--c:var(--violet)">
       <span class="gain">Des clients, en continu</span>
       <h3>Une prospection ciblée, automatique</h3>
-      <ul><li>On trouve les entreprises qui vous correspondent (secteur, ville, taille)</li><li>Un message personnalisé prêt pour chacune, par mail ou LinkedIn</li><li>Le suivi des réponses et des relances</li></ul>
+      <ul><li>Les entreprises qui vous correspondent, trouvées pour vous</li><li>Un message personnalisé prêt pour chacune, par mail ou LinkedIn</li></ul>
       <p class="ex"><b>Exemple réel :</b> 20 artisans et TPE de La Rochelle ciblés pour Tampon, un message prêt pour chacun.</p>
     </div>
     <div class="offre" style="--c:var(--menthe)">
       <span class="gain">De la visibilité, sans y passer vos soirées</span>
       <h3>Votre communication sur tous vos réseaux</h3>
-      <ul><li>Posts, stories et vidéos courtes préparés chaque jour</li><li>Instagram, Facebook, LinkedIn, YouTube, TikTok</li><li>Publiés à heure fixe, avec votre ton et vos couleurs</li></ul>
+      <ul><li>Posts, stories et vidéos courtes préparés chaque jour</li><li>Instagram, Facebook, LinkedIn, YouTube, TikTok</li></ul>
       <p class="ex"><b>Exemple réel :</b> Cryptotidien publie chaque matin sur Instagram et YouTube, sans intervention.</p>
     </div>
   </div>
@@ -377,9 +393,9 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 
 <section id="gain"><div class="wrap">
   <h2>Combien de temps vous gagnez sur une semaine</h2>
-  <p class="lead">Exemple pour une petite entreprise de 1 à 5 personnes. Ce sont des estimations : pendant l'audit, on les calcule avec vos vrais chiffres.</p>
+  <p class="lead">Estimation pour une entreprise de 1 à 5 personnes, recalculée avec vos chiffres pendant l'audit.</p>
   <div class="gtab" role="table" aria-label="Temps passé par semaine, aujourd'hui et avec bnIA">
-    <div class="gl gh" role="row"><span role="columnheader">Tâche</span><span role="columnheader">Aujourd'hui</span><span role="columnheader">Avec bnIA</span></div>
+    <div class="gl gh" role="row"><span role="columnheader">Tâche</span><span role="columnheader">Avant</span><span role="columnheader">Avec bnIA</span></div>
     <div class="gl" role="row"><span role="cell">Mails et messages clients</span><span role="cell">4 h</span><span role="cell">1 h</span></div>
     <div class="gl" role="row"><span role="cell">Devis, factures et relances</span><span role="cell">3 h</span><span role="cell">45 min</span></div>
     <div class="gl" role="row"><span role="cell">Publications sur les réseaux</span><span role="cell">3 h</span><span role="cell">30 min</span></div>
@@ -406,47 +422,16 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <ul class="sum"><li><b>Un agent</b> pour plusieurs tâches</li><li><b>Branché</b> sur vos outils actuels</li><li><b>Rien ne part</b> sans votre validation</li></ul>
 </div></section>
 
-<section id="equipe"><div class="wrap">
-  <h2>Des agents pour les tâches qui vous prennent du temps</h2>
-  <p class="lead">Chaque agent a un métier. On assemble ceux dont vous avez besoin, réglés sur votre façon de travailler et branchés sur vos outils (mail, agenda, Instagram, fiche Google, tableur).</p>
-  <div class="equipe" id="cartes" role="group" aria-label="Choisissez un agent"></div>
-  <div class="detail" id="detail" aria-live="polite"></div>
-  <p class="note">Ces agents sont des exemples : chez vous, ils portent les tâches et le ton de votre entreprise.</p>
-</div></section>
-
 <section id="aussi" style="padding-top:10px"><div class="wrap">
   <h2>Sites, applications, extensions et logiciels</h2>
-  <p class="lead">On construit aussi les outils dont votre entreprise a besoin, sur mesure, et on les relie à vos agents si vous le souhaitez.</p>
-  <div class="aussi">
-    <div class="offre" style="--c:var(--bleu)">
-      <span class="gain">De la visibilité, des clients</span>
-      <h3>Des sites qui attirent des clients</h3>
-      <ul><li>Rapide, clair, pensé pour le téléphone</li><li>Bien placé sur Google et Google Maps</li><li>Chaque demande arrive directement à vos agents</li></ul>
-      <p class="ex"><b>Exemple :</b> Horizon Immobilier, une démo de site d'agence avec recherche de biens, prête à adapter à votre image.</p>
-    </div>
-    <div class="offre" style="--c:var(--violet)">
-      <span class="gain">Du temps</span>
-      <h3>Des applications, extensions et logiciels métier</h3>
-      <ul><li>Faites pour votre façon de travailler</li><li>Extensions de navigateur pour vos tâches répétitives</li><li>Sur ordinateur et téléphone</li><li>Vos données au même endroit, à jour</li></ul>
-      <p class="ex"><b>Exemples réels :</b> Carnet Courtier (planning, notes d'appel, rappels) en test chez un courtier, et Tampon (factures, devis, relances, échéances) pour les indépendants.</p>
-    </div>
-  </div>
+  <p class="lead">Sites, applis métier, extensions de navigateur : sur mesure, et reliés à vos agents si vous le souhaitez.</p>
+  <p class="glisse">Faites glisser →</p>
   <div class="vitrines">
     <figure><img src="horizon.jpg" alt="Démo Horizon Immobilier" width="1200" height="900" loading="lazy"><figcaption><b>Horizon Immobilier</b>Agence immobilière</figcaption></figure>
     <figure><img src="rives.jpg" alt="Démo Atelier Rives" width="1200" height="900" loading="lazy"><figcaption><b>Atelier Rives</b>Artisan rénovation</figcaption></figure>
     <figure><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon, l'assistant administratif : la journée avec les tâches à valider" width="1200" height="900" loading="lazy"></a><figcaption><b>Tampon</b>Application administrative · en ligne</figcaption></figure>
   </div>
   <p class="note">Horizon et Atelier Rives sont des démos d'entreprises fictives, prêtes à adapter à votre image. Tampon est notre application, déjà en ligne.</p>
-</div></section>
-
-<section class="principe"><div class="wrap">
-  <h2>L'agent prépare. Vous validez.</h2>
-  <p class="lead">Rien ne part sans votre accord tant que vous ne l'avez pas décidé. Vous gardez la main, l'agent garde le rythme.</p>
-  <div class="trois">
-    <div><b>Du <i>temps</i></b><span>Les tâches répétitives se font pendant que vous êtes sur le terrain, en rendez-vous ou en famille.</span></div>
-    <div><b>De la <i>visibilité</i></b><span>Vos réseaux et votre fiche Google vivent toute l'année, sans y passer vos soirées.</span></div>
-    <div><b>Des <i>clients</i></b><span>Chaque demande reçoit une réponse rapide, chaque devis est relancé au bon moment.</span></div>
-  </div>
 </div></section>
 
 <section id="etapes"><div class="wrap">
@@ -470,6 +455,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 <section id="real" style="padding-top:20px"><div class="wrap">
   <h2>Nos réalisations</h2>
   <p class="lead">Avant de vous les proposer, on les construit et on les utilise pour nos propres projets.</p>
+  <p class="glisse">Faites glisser →</p>
   <div class="real quatre">
     <article class="projet" style="--c1:#1E4D3A80;--c2:#2EE6A655;--c3:#9BE7C4">
       <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>tampon.bnia.fr</div><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon : la journée de l'entrepreneur avec les tâches à valider" width="1200" height="900" loading="lazy"></a></div></div>
@@ -572,8 +558,8 @@ function detail(){
   $('detail').innerHTML=`<div><span class="av g">${BOT(a[3],cur)}</span><h3 style="margin-top:16px;font-size:32px">${esc(a[1])}, ${esc(a[2].toLowerCase())}</h3><ul>${a[6].map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="btn menthe" style="margin-top:26px" href="#contact">Je veux ${esc(a[1])}</a></div>
   <div class="fil">${a[5].map(m=>`<p class="msg ${m[0]}">${esc(m[1])}</p>`).join('')}</div>`;
 }
-$('cartes').addEventListener('click',e=>{const b=e.target.closest('.carte');if(!b)return;cur=+b.dataset.i;cartes();detail();if(innerWidth<900)$('detail').scrollIntoView({block:'nearest'})});
-cartes();detail();
+if($('cartes')){$('cartes').addEventListener('click',e=>{const b=e.target.closest('.carte');if(!b)return;cur=+b.dataset.i;cartes();detail();if(innerWidth<900)$('detail').scrollIntoView({block:'nearest'})});
+cartes();detail();}
 $('avMax').innerHTML=BOT(A[1][3],1);
 $('pile').innerHTML=A.map((a,i)=>`<span class="av">${BOT(a[3],i)}</span>`).join('');
 
