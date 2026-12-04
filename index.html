@@ -167,6 +167,15 @@ footer a{margin-left:20px}
 
 /* Et aussi */
 .aussi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
+.gtab{margin-top:28px;max-width:760px;border-radius:22px;overflow:hidden;background:var(--blanc);box-shadow:var(--bord)}
+.gl{display:grid;grid-template-columns:1fr 130px 130px;padding:14px 22px;border-top:1px solid var(--trait);font-size:16px;color:var(--gris)}
+.gl span+span{text-align:right}.gl span:last-child{color:var(--vert);font-weight:600}
+.gh{border-top:0;font-weight:600;color:var(--encre);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.gt{font-weight:700;color:var(--encre);font-size:17px}
+.gbig{margin-top:22px;font-size:20px;color:var(--gris)}.gbig b{color:var(--encre)}
+.gainh{font-size:14px;font-weight:600;color:var(--vert)}
+.real.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:600px){.gl{grid-template-columns:1fr 70px 70px;padding:12px 14px;font-size:15px}.real.quatre{grid-template-columns:1fr}}
 .aussi.quatre{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
 a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hover{transform:translateY(-4px)}
 .outils{margin:34px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;max-width:860px}
@@ -294,6 +303,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
     <li><a href="#offre">Ce qu'on fait</a></li>
     <li><a href="#equipe">Les agents</a></li>
     <li><a href="#aussi">Sites et applis</a></li>
+    <li><a href="#real">Réalisations</a></li>
     <li><a href="#etapes">Comment ça se passe</a></li>
     <li><a href="#faq">Questions</a></li>
     <li><button class="mode" id="mode" type="button" aria-label="Passer en mode sombre"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></li>
@@ -363,6 +373,21 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
       <p class="ex"><b>Exemple réel :</b> Cryptotidien publie chaque matin sur Instagram et YouTube, sans intervention.</p>
     </div>
   </div>
+</div></section>
+
+<section id="gain"><div class="wrap">
+  <h2>Combien de temps vous gagnez sur une semaine</h2>
+  <p class="lead">Exemple pour une petite entreprise de 1 à 5 personnes. Ce sont des estimations : pendant l'audit, on les calcule avec vos vrais chiffres.</p>
+  <div class="gtab" role="table" aria-label="Temps passé par semaine, aujourd'hui et avec bnIA">
+    <div class="gl gh" role="row"><span role="columnheader">Tâche</span><span role="columnheader">Aujourd'hui</span><span role="columnheader">Avec bnIA</span></div>
+    <div class="gl" role="row"><span role="cell">Mails et messages clients</span><span role="cell">4 h</span><span role="cell">1 h</span></div>
+    <div class="gl" role="row"><span role="cell">Devis, factures et relances</span><span role="cell">3 h</span><span role="cell">45 min</span></div>
+    <div class="gl" role="row"><span role="cell">Publications sur les réseaux</span><span role="cell">3 h</span><span role="cell">30 min</span></div>
+    <div class="gl" role="row"><span role="cell">Prospection</span><span role="cell">3 h</span><span role="cell">45 min</span></div>
+    <div class="gl" role="row"><span role="cell">Agenda et administratif</span><span role="cell">2 h</span><span role="cell">30 min</span></div>
+    <div class="gl gt" role="row"><span role="cell">Total</span><span role="cell">15 h</span><span role="cell">3 h 30</span></div>
+  </div>
+  <p class="gbig"><b>Environ 11 h 30</b> rendues chaque semaine, soit près d'<b>une journée et demie</b> pour vos clients, votre terrain ou vous.</p>
 </div></section>
 
 <section class="demo" id="demo"><div class="wrap">
@@ -443,22 +468,27 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 </div></section>
 
 <section id="real" style="padding-top:20px"><div class="wrap">
-  <h2>Nos agents travaillent déjà</h2>
-  <p class="lead">Avant de vous les proposer, on les utilise chaque jour pour nos propres projets.</p>
-  <div class="real">
+  <h2>Nos réalisations</h2>
+  <p class="lead">Avant de vous les proposer, on les construit et on les utilise pour nos propres projets.</p>
+  <div class="real quatre">
+    <article class="projet" style="--c1:#1E4D3A80;--c2:#2EE6A655;--c3:#9BE7C4">
+      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>tampon.bnia.fr</div><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon : la journée de l'entrepreneur avec les tâches à valider" width="1200" height="900" loading="lazy"></a></div></div>
+      <div class="legende"><span class="puce">En ligne</span><b>Tampon, l'assistant administratif</b><span>Devis, factures, relances et échéances pour les indépendants et les TPE. Tampon prépare, l'entrepreneur valide.</span><span class="gainh">Jusqu'à 3 h de paperasse en moins par semaine*</span></div>
+    </article>
     <article class="projet" style="--c1:#C6FF3D59;--c2:#8B5CFF80;--c3:#C6FF3D">
       <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Cryptotidien</div><img src="cryptotidien.jpg" alt="Site Cryptotidien : page d'accueil avec le résumé crypto du jour" width="1200" height="900" loading="lazy"></div></div>
-      <div class="legende"><span class="puce">Publié chaque matin</span><b>Cryptotidien</b><span>Un média journalier sur la crypto, rédigé et publié sur le site, Instagram et YouTube par des agents.</span></div>
+      <div class="legende"><span class="puce">Publié chaque matin</span><b>Cryptotidien, un média 100 % automatisé</b><span>Chaque jour, l'édition est rédigée puis publiée sur le site, Instagram et YouTube, sans intervention.</span><span class="gainh">Environ 7 h de rédaction et de publication en moins par semaine*</span></div>
     </article>
     <article class="projet" style="--c1:#2340FF80;--c2:#2EE6A666;--c3:#5BC0FF">
-      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Le point d'Orion</div><img src="orion.jpg" alt="Le point d'Orion : synthèse de l'équipe d'agents, décisions et consignes" width="1200" height="900" loading="lazy"></div></div>
-      <div class="legende"><span class="puce">Point 3 fois par semaine</span><b>Notre équipe d'agents</b><span>Orion, notre agent chef d'équipe, fait le point, donne les consignes et nous remonte les décisions à prendre.</span></div>
+      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Nos automatisations</div><img src="orion.jpg" alt="Le point d'Orion : synthèse de l'équipe d'agents, décisions et consignes" width="1200" height="900" loading="lazy"></div></div>
+      <div class="legende"><span class="puce">Tourne tous les jours</span><b>Nos automatisations</b><span>Une équipe d'agents qui publie, vérifie, prépare la prospection ciblée, trie les mails et fait le point 3 fois par semaine.</span><span class="gainh">Plusieurs heures rendues chaque semaine*</span></div>
     </article>
-    <article class="projet" style="--c1:#FF8A3D66;--c2:#F5D7A855;--c3:#FFC08A">
-      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Horizon Immobilier</div><img src="horizon.jpg" alt="Démo Horizon Immobilier : site d'agence avec recherche de biens" width="1200" height="900" loading="lazy"></div></div>
-      <div class="legende"><span class="puce">Démo à adapter</span><b>Sites par métier</b><span>Des sites prêts à adapter à votre image, comme cette démo d'agence immobilière.</span></div>
+    <article class="projet" style="--c1:#1470A680;--c2:#7C3AED55;--c3:#9FD3F0">
+      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Toc &amp; Go</div><img src="tocandgo.jpg" alt="Toc &amp; Go : l'appli de prospection porte-à-porte, aperçu" width="1200" height="900" loading="lazy"></div></div>
+      <div class="legende"><span class="puce">Prochainement</span><b>Toc &amp; Go, la prospection terrain</b><span>L'appli des agents immobiliers au porte-à-porte : chaque porte notée d'une seule main, sans géolocalisation, envoyée dans le CRM de l'agence.</span></div>
     </article>
   </div>
+  <p class="note">* Estimations, selon l'usage. On mesure avec vous le temps réellement gagné pendant le test.</p>
 </div></section>
 
 <section id="faq" style="padding-top:20px"><div class="wrap">
