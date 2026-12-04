@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bnia.lab · Des agents IA qui travaillent pour vous</title>
-<meta name="description" content="bnia.lab construit sur mesure des agents IA pour les entreprises autour de La Rochelle : messages, devis, relances, réseaux sociaux, visibilité Google. L'agent prépare, vous validez.">
+<title>bnIA · Des agents IA qui travaillent pour vous</title>
+<meta name="description" content="bnIA construit sur mesure des agents IA pour les entreprises autour de La Rochelle : messages, devis, relances, réseaux sociaux, visibilité Google. L'agent prépare, vous validez.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +68,7 @@ h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;col
 .notif .av{width:34px;height:34px;font-size:15px}.notif .av::after{display:none}
 .notif b{display:block;font-size:13px;color:var(--gris);font-weight:500}
 .n0{top:-36px;left:-48px}.n1{top:44%;right:-56px}.n2{bottom:0;left:-30px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero small{display:block;margin-top:16px;color:var(--gris);font-size:15px}
 .tel{background:linear-gradient(160deg,#2A3540,#0E1318);border-radius:38px;padding:12px;box-shadow:0 30px 80px -20px #2EE6A655}
@@ -168,8 +168,90 @@ footer a{margin-left:20px}
 .offre .ex{margin-top:auto;padding-top:16px;border-top:1px solid var(--trait);font-size:15px;color:var(--gris)}
 .offre .ex b{color:var(--encre)}
 
+
+/* Haut de page sombre : nos projets défilent en fond (repris de la première version) */
+.hero{padding:8px 0 0}
+.hero::before{display:none}
+.reel{position:relative;border-radius:36px;overflow:hidden;background:#0B1015;color:#F4F5F7;isolation:isolate;padding:64px clamp(22px,4vw,56px) 56px}
+.wall{position:absolute;inset:-30% -14%;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;transform:rotate(-9deg);z-index:-2}
+.trk{display:flex;flex-direction:column;gap:22px;animation:drift 70s linear infinite}
+.col.b .trk{animation-direction:reverse;animation-duration:85s}.col.a2 .trk{animation-duration:95s}
+.trk img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;box-shadow:0 0 0 1px #ffffff14}
+@keyframes drift{to{transform:translateY(calc(-50% - 11px))}}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0B1015F5 0%,#0B1015E0 45%,#0B101599 100%),radial-gradient(60% 70% at 85% 15%,#2EE6A633,transparent 70%),radial-gradient(50% 60% at 10% 100%,#7B6CFF33,transparent 70%)}
+.reel-in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.reel .sur{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9BFFDA;margin-bottom:18px}
+.reel h1{color:#F4F5F7}.reel h1 em{color:#2EE6A6}
+.reel p.lead,.reel small,.reel .ligne{color:#A9B6BF}.reel .ligne b{color:#F4F5F7}
+.reel .ligne .av{color:#C9D3DB}
+.reel .ecran,.reel .notif{color:var(--encre)}.reel .n1{right:-14px}.reel .n0{left:-14px}
+.btn.clair{background:#F4F5F7;color:#0B1015}
+.btn.verre{color:#F4F5F7;box-shadow:inset 0 0 0 1.5px #ffffff47;background:#ffffff0d;backdrop-filter:blur(8px)}
+
+/* Démo : un agent mène plusieurs activités de front, vous validez (reprise de la première version) */
+.demo{background:var(--nuit);color:#F4F5F7;margin-top:-1px}
+:root:not([data-mode=sombre]) .demo{background:#0B1015}
+.demo h2{color:#F4F5F7;margin:0 auto;text-align:center;max-width:22ch}.demo h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#2EE6A6;letter-spacing:0}
+.demo p.lead{color:#A9B6BF;margin:22px auto 0;text-align:center}
+.ptabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:36px 0 30px}
+.ptabs button{border:1px solid #ffffff33;background:transparent;color:#C9D3DB;border-radius:999px;padding:10px 18px;font:600 15.5px/1.2 inherit;font-family:inherit;cursor:pointer;min-height:44px}
+.ptabs button:hover{border-color:#F4F5F7;color:#F4F5F7}
+.ptabs button[aria-selected=true]{background:#F4F5F7;color:#0B1015;border-color:#F4F5F7}
+.pgrid{display:grid;grid-template-columns:230px 60px minmax(0,1fr) 60px 320px;align-items:stretch}
+.phub{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.phub .bot{width:120px;height:120px;color:#C9D3DB;filter:drop-shadow(0 0 40px #2EE6A666);animation:flotte 4s ease-in-out infinite}
+.phub .bot svg{width:100%;height:100%;overflow:visible}
+@keyframes flotte{50%{transform:translateY(-6px)}}
+.phub b{font-size:19px}.phub p{font-size:14.5px;line-height:1.45;color:#A9B6BF;max-width:24ch;min-height:2.9em}
+.pbadge{font-size:12.5px;border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.pfan{width:100%;height:100%;overflow:visible;display:block}
+.pfan path{fill:none;stroke:#ffffff52;stroke-width:1.2;stroke-dasharray:3 7;animation:dash 1s linear infinite}
+.pfan path.hot{stroke:#2EE6A6;stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.planes{display:flex;flex-direction:column;gap:12px}
+.lane{background:#151C23;border:1px solid #ffffff1a;border-radius:18px;padding:14px 16px 15px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;transition:border-color .3s,background .3s}
+.lane b{font-size:16.5px}
+.lane .st{grid-column:1;font-size:14px;color:#A9B6BF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .pc{grid-row:1/3;grid-column:2;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;color:#A9B6BF;min-width:44px;text-align:right}
+.lane .bar{grid-column:1/-1;height:3px;border-radius:3px;background:#ffffff1a;overflow:hidden;margin-top:5px}
+.lane .bar i{display:block;height:100%;width:0;background:#5BC0FF}
+.lane.done{border-color:#2EE6A680;background:#13201B}.lane.done .bar i{background:#2EE6A6}.lane.done .pc{color:#2EE6A6}.lane.done .st{color:#F4F5F7}
+.ptray{background:#F4F5F7;color:#0B1015;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.ptray .hd{display:flex;align-items:center;gap:12px}.ptray .hd div{flex:1}
+.ptray .hd b{display:block;font-size:18px}.ptray .hd span{font-size:13.5px;color:#56626C}
+.ptray .hd em{font-style:normal;font-weight:600;font-size:13px;background:#0B1015;color:#F4F5F7;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.ptray ul{list-style:none;display:flex;flex-direction:column;gap:8px;flex:1;min-height:204px}
+.ptray li{border:1px solid #DDE1E5;background:#fff;border-radius:14px;padding:9px 10px 9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;animation:trayin .45s cubic-bezier(.16,1,.3,1);transition:opacity .35s,transform .35s}
+@keyframes trayin{from{opacity:0;transform:translateX(-18px)}}
+.ptray li small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#56626C}
+.ptray li span{display:block;font-size:14.5px;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptray li button{border:0;background:#0A8F63;color:#fff;border-radius:999px;padding:8px 13px;font:600 13.5px/1 inherit;font-family:inherit;cursor:pointer;min-height:36px}
+.ptray li.ok{opacity:0;transform:translateX(22px)}
+.ptray .vide{font-size:14px;color:#56626C;text-align:center;margin:auto;padding:10px;border:0;background:none;animation:none;display:block}
+.ptray .aide{font-size:12.5px;color:#56626C;text-align:center}
+.sum{margin:30px auto 0;display:flex;gap:10px 28px;justify-content:center;flex-wrap:wrap;list-style:none;font-size:15.5px;color:#A9B6BF}
+.sum li{display:flex;align-items:center;gap:9px}.sum li::before{content:"";width:7px;height:7px;border-radius:50%;background:#2EE6A6}.sum b{color:#F4F5F7;font-weight:600}
+
+/* Sites vitrines (repris de la première version) */
+.vitrines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.vitrines figure{background:var(--blanc);border-radius:20px;overflow:hidden;box-shadow:var(--bord);transition:transform .25s}
+.vitrines figure:hover{transform:translateY(-4px)}
+.vitrines img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top left}
+.vitrines figcaption{padding:14px 16px 16px;font-size:14px;color:var(--gris)}.vitrines figcaption b{display:block;font-size:16px;color:var(--encre)}
+
+/* Contact : grand bloc sombre (repris de la première version) */
+.contact .boite{background:#0B1015;color:#F4F5F7;border-radius:36px;padding:clamp(34px,5vw,64px);background-image:radial-gradient(50% 80% at 85% 20%,#2EE6A633,transparent 70%)}
+.contact .boite h2{color:#F4F5F7}.contact .boite p.lead,.contact .boite #mailTxt{color:#A9B6BF}
+.contact .boite .btn.plein{background:#F4F5F7;color:#0B1015}
+.contact .boite .btn.bord{box-shadow:inset 0 0 0 1.5px #F4F5F7;color:#F4F5F7}
+
+@media (max-width:1040px){.pgrid{grid-template-columns:minmax(0,1fr);gap:14px}.pfan{display:none}.phub{display:grid;grid-template-columns:84px minmax(0,1fr);text-align:left;justify-items:start;align-items:center;gap:6px 16px}.phub .bot{grid-row:1/4;width:84px;height:84px}.phub p{min-height:0}
+  .ptabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:30px -18px 22px;padding:0 18px}.ptabs::-webkit-scrollbar{display:none}.ptabs button{flex:none}}
+@media (max-width:900px){.reel-in{grid-template-columns:1fr;gap:36px}.vitrines{grid-template-columns:1fr 1fr}.wall{grid-template-columns:repeat(2,1fr);inset:-20% -40%}.veil{background:linear-gradient(0deg,#0B1015F7 0%,#0B1015E6 60%,#0B1015B3 100%),radial-gradient(70% 40% at 90% 5%,#2EE6A633,transparent 70%)}}
+@media (max-width:600px){.reel{border-radius:26px;padding:44px 18px 40px}.hero{padding-top:4px}.demo .wrap,.hero .wrap{padding:0 12px}.demo .wrap{padding:0 18px}.sum{flex-direction:column;align-items:flex-start;max-width:330px}.contact .boite{border-radius:26px}}
+@media (prefers-reduced-motion:reduce){.trk,.phub .bot,.pfan path{animation:none}}
 @media (max-width:900px){
-  .hero .wrap,.detail,.ben .wrap{grid-template-columns:1fr;gap:36px}
+  .detail,.ben .wrap{grid-template-columns:1fr;gap:36px}
   .equipe,.trois,.real{grid-template-columns:1fr 1fr}
   .aussi{grid-template-columns:1fr}
   .etapes{grid-template-columns:1fr 1fr;row-gap:44px}
@@ -194,7 +276,7 @@ footer a{margin-left:20px}
 <body>
 
 <nav><div class="wrap">
-  <a class="logo" href="#">bnia<i>.</i>lab</a>
+  <a class="logo" href="#">bn<i>IA</i></a>
   <ul>
     <li><a href="#equipe">Les agents</a></li>
     <li><a href="#aussi">Sites et applis</a></li>
@@ -205,13 +287,16 @@ footer a{margin-left:20px}
   </ul>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero"><div class="wrap"><div class="reel">
+  <div class="wall" aria-hidden="true"><div class="col a"><div class="trk"><img src="horizon.jpg" alt="" width="1200" height="900" decoding="async"><img src="cryptotidien.jpg" alt="" width="1200" height="900" decoding="async"><img src="braise.jpg" alt="" width="1200" height="900" decoding="async"><img src="orion.jpg" alt="" width="1200" height="900" decoding="async"><img src="rives.jpg" alt="" width="1200" height="900" decoding="async"><img src="ferrand.jpg" alt="" width="1200" height="900" decoding="async"><img src="bureau.jpg" alt="" width="1200" height="900" decoding="async"><img src="horizon.jpg" alt="" width="1200" height="900" decoding="async"><img src="cryptotidien.jpg" alt="" width="1200" height="900" decoding="async"><img src="braise.jpg" alt="" width="1200" height="900" decoding="async"><img src="orion.jpg" alt="" width="1200" height="900" decoding="async"><img src="rives.jpg" alt="" width="1200" height="900" decoding="async"><img src="ferrand.jpg" alt="" width="1200" height="900" decoding="async"><img src="bureau.jpg" alt="" width="1200" height="900" decoding="async"></div></div><div class="col b"><div class="trk"><img src="orion.jpg" alt="" width="1200" height="900" decoding="async"><img src="rives.jpg" alt="" width="1200" height="900" decoding="async"><img src="ferrand.jpg" alt="" width="1200" height="900" decoding="async"><img src="bureau.jpg" alt="" width="1200" height="900" decoding="async"><img src="horizon.jpg" alt="" width="1200" height="900" decoding="async"><img src="cryptotidien.jpg" alt="" width="1200" height="900" decoding="async"><img src="braise.jpg" alt="" width="1200" height="900" decoding="async"><img src="orion.jpg" alt="" width="1200" height="900" decoding="async"><img src="rives.jpg" alt="" width="1200" height="900" decoding="async"><img src="ferrand.jpg" alt="" width="1200" height="900" decoding="async"><img src="bureau.jpg" alt="" width="1200" height="900" decoding="async"><img src="horizon.jpg" alt="" width="1200" height="900" decoding="async"><img src="cryptotidien.jpg" alt="" width="1200" height="900" decoding="async"><img src="braise.jpg" alt="" width="1200" height="900" decoding="async"></div></div><div class="col a2"><div class="trk"><img src="ferrand.jpg" alt="" width="1200" height="900" decoding="async"><img src="bureau.jpg" alt="" width="1200" height="900" decoding="async"><img src="horizon.jpg" alt="" width="1200" height="900" decoding="async"><img src="cryptotidien.jpg" alt="" width="1200" height="900" decoding="async"><img src="braise.jpg" alt="" width="1200" height="900" decoding="async"><img src="orion.jpg" alt="" width="1200" height="900" decoding="async"><img src="rives.jpg" alt="" width="1200" height="900" decoding="async"><img src="ferrand.jpg" alt="" width="1200" height="900" decoding="async"><img src="bureau.jpg" alt="" width="1200" height="900" decoding="async"><img src="horizon.jpg" alt="" width="1200" height="900" decoding="async"><img src="cryptotidien.jpg" alt="" width="1200" height="900" decoding="async"><img src="braise.jpg" alt="" width="1200" height="900" decoding="async"><img src="orion.jpg" alt="" width="1200" height="900" decoding="async"><img src="rives.jpg" alt="" width="1200" height="900" decoding="async"></div></div></div><div class="veil" aria-hidden="true"></div>
+  <div class="reel-in">
   <div>
-    <h1>Une équipe d'agents IA qui travaille <em>pour vous.</em></h1>
-    <p class="lead">Messages, devis, relances, réseaux sociaux, avis Google : bnia.lab construit sur mesure les agents qui font ces tâches à votre place. Ils préparent, vous validez. Pour les entreprises autour de La Rochelle.</p>
+    <p class="sur">Accompagnement IA · La Rochelle</p>
+    <h1>Passez à l'IA <em>sans vous perdre.</em></h1>
+    <p class="lead">On accompagne les entrepreneurs dans leur transition vers l'IA : des agents qui prennent vos tâches répétitives, pour gagner du temps et de la productivité dès les premières semaines. Ils préparent, vous validez.</p>
     <div class="cta">
-      <a class="btn plein" href="#contact">Demander un audit gratuit</a>
-      <a class="btn bord" href="#equipe">Voir les agents</a>
+      <a class="btn clair" href="#contact">Demander un audit gratuit</a>
+      <a class="btn verre" href="#demo">Voir un agent travailler</a>
     </div>
     <small>Par Instagram ou par mail, sans rendez-vous téléphonique.</small>
     <div class="ligne"><span class="pile" id="pile"></span><span><span class="pouls"></span><b>6 agents</b> prêts à rejoindre votre entreprise</span></div>
@@ -232,7 +317,23 @@ footer a{margin-left:20px}
     </div>
   </div>
   </div>
-</div></header>
+  </div>
+</div></div></header>
+
+<section class="demo" id="demo"><div class="wrap">
+  <h2>Un seul agent, <em>plusieurs tâches</em> menées en même temps.</h2>
+  <p class="lead">Branché sur vos outils, il avance sur plusieurs dossiers de front, jour et nuit. Il prépare, vous validez. Choisissez un agent pour le voir travailler.</p>
+  <div class="ptabs" id="ptabs" role="tablist" aria-label="Choisir un agent"></div>
+  <div class="pgrid" id="pgrid">
+    <div class="phub"><span class="bot" id="pBot"></span><b id="pName"></b><p id="pDesc"></p><span class="pbadge">4 tâches en même temps</span></div>
+    <svg class="pfan" id="fanA" aria-hidden="true"></svg>
+    <div class="planes" id="planes" aria-live="off"></div>
+    <svg class="pfan" id="fanB" aria-hidden="true"></svg>
+    <div class="ptray"><div class="hd"><div><b>Vous</b><span>À valider</span></div><em id="pCount">0 validé</em></div>
+      <ul id="tray"></ul><p class="aide">Cliquez sur « Valider » : rien ne part sans vous.</p></div>
+  </div>
+  <ul class="sum"><li><b>Un agent</b> pour plusieurs tâches</li><li><b>Branché</b> sur vos outils actuels</li><li><b>Rien ne part</b> sans votre validation</li></ul>
+</div></section>
 
 <section id="equipe"><div class="wrap">
   <h2>Des agents pour les tâches qui vous prennent du temps</h2>
@@ -259,6 +360,13 @@ footer a{margin-left:20px}
       <p class="ex"><b>Exemples réels :</b> Carnet Courtier (planning, notes d'appel, rappels) en test chez un courtier, et Tampon (factures, devis, relances, échéances) pour les indépendants.</p>
     </div>
   </div>
+  <div class="vitrines">
+    <figure><img src="horizon.jpg" alt="Démo Horizon Immobilier" width="1200" height="900" loading="lazy"><figcaption><b>Horizon Immobilier</b>Agence immobilière</figcaption></figure>
+    <figure><img src="braise.jpg" alt="Démo Maison Braise" width="1200" height="900" loading="lazy"><figcaption><b>Maison Braise</b>Restaurant</figcaption></figure>
+    <figure><img src="rives.jpg" alt="Démo Atelier Rives" width="1200" height="900" loading="lazy"><figcaption><b>Atelier Rives</b>Artisan rénovation</figcaption></figure>
+    <figure><img src="ferrand.jpg" alt="Démo Ferrand Industrie" width="1200" height="900" loading="lazy"><figcaption><b>Ferrand Industrie</b>PME industrielle</figcaption></figure>
+  </div>
+  <p class="note">Des démos d'entreprises fictives, prêtes à adapter à votre image.</p>
 </div></section>
 
 <section class="principe"><div class="wrap">
@@ -285,7 +393,7 @@ footer a{margin-left:20px}
   <h2>Fait par quelqu'un qui connaît vos journées</h2>
   <div>
     <blockquote>« Je travaille dans l'industrie et j'ai travaillé dans l'immobilier. Les relances, les tableurs à recopier, les transmissions entre équipes, je les ai faits à la main. Aujourd'hui, une équipe d'agents fait ça pour mes propres projets. Je construis la même chose pour vous. »</blockquote>
-    <cite>Benjamin, fondateur de bnia.lab</cite>
+    <cite>Benjamin, fondateur de bnIA</cite>
   </div>
 </div></section>
 
@@ -320,7 +428,7 @@ footer a{margin-left:20px}
   </div>
 </div></section>
 
-<section class="contact" id="contact" style="padding-top:20px"><div class="wrap">
+<section class="contact" id="contact" style="padding-top:20px"><div class="wrap"><div class="boite">
   <h2>Racontez-nous une semaine normale</h2>
   <p class="lead">Écrivez-nous sur Instagram ou par mail. On vous dit quels agents vous feraient gagner du temps. Audit gratuit et sans engagement.</p>
   <div class="cta">
@@ -328,9 +436,9 @@ footer a{margin-left:20px}
     <a class="btn bord" id="mailBtn" hidden>Écrire par mail</a>
   </div>
   <p id="mailTxt" hidden></p>
-</div></section>
+</div></div></section>
 
-<footer><div class="wrap"><span>© 2026 bnia.lab, La Rochelle</span><span><a href="https://www.instagram.com/bnia.lab" target="_blank" rel="noopener">Instagram</a><a href="mentions-legales.html">Mentions légales</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 bnIA, La Rochelle</span><span><a href="https://www.instagram.com/bnia.lab" target="_blank" rel="noopener">Instagram</a><a href="mentions-legales.html">Mentions légales</a></span></div></footer>
 
 <script>
 {
@@ -409,6 +517,36 @@ const fil=$('filHero'),msgs=[...fil.children];
 const go=()=>{msgs.forEach((m,i)=>setTimeout(()=>m.classList.add('vu'),300+i*900));setTimeout(()=>{msgs.forEach(m=>m.classList.remove('vu'));setTimeout(go,600)},300+msgs.length*900+5000)};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))msgs.forEach(m=>m.classList.add('vu'));
 else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go()}},{threshold:.4});io.observe(fil)}
+// Démo : un agent, quatre tâches menées de front, vous validez. Exemples fictifs.
+{const g=$,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const AG=[{n:'Administratif',c:'var(--violet)',v:4,d:'Le quotidien du bureau, tenu à jour sans y penser.',a:[['Emails','Trie la boîte de réception','Réponse à un client prête'],['Factures','Enregistre une facture fournisseur','Facture à payer avant vendredi'],['Agenda','Cherche un créneau de rendez-vous','Créneau proposé : jeudi 14 h'],['Relances','Repère une facture impayée','Relance de paiement prête']]},
+ {n:'Commercial',c:'var(--bleu)',v:1,d:'Aucun prospect oublié, aucun devis en retard.',a:[['Prospects','Qualifie une nouvelle demande','Fiche prospect créée'],['Devis','Prépare un devis demandé hier','Devis prêt à envoyer'],['Relances','Relance un prospect sans nouvelles','Message de relance prêt'],['Comptes rendus','Résume le rendez-vous du matin','Compte rendu prêt']]},
+ {n:'Immobilier',c:'#FFD966',v:3,d:"Moins d'administratif, plus de terrain.",a:[['Annonces','Rédige une annonce depuis vos notes','Annonce prête à publier'],['Visites','Rédige le compte rendu de visite','Compte rendu pour le vendeur'],['Vendeurs','Relance un vendeur potentiel','Relance prête'],['Boîte mail','Trie les demandes du jour','Demandes classées par priorité']]},
+ {n:'Industrie',c:'var(--menthe)',v:5,d:'Des dossiers qui avancent sans ressaisie.',a:[['Devis','Chiffre une demande client','Devis prêt à valider'],['Commandes','Vérifie les délais en cours','Retard signalé sur un dossier'],['Qualité','Met à jour une fiche sécurité','Fiche à relire'],["Appels d'offres",'Prépare un premier jet de réponse','Premier jet prêt']]}];
+const DUR=[3.4,4.8,4.1,5.6],tabs=g('ptabs'),planes=g('planes'),tray=g('tray');let cur=-1,st=[],lanes=[],ok=0,picked=false,vis=false;
+tabs.innerHTML=AG.map((a,i)=>`<button role="tab" type="button" data-i="${i}" aria-selected="false">Agent ${a.n}</button>`).join('');
+const vide=()=>{if(!tray.children.length)tray.innerHTML='<li class="vide">Rien en attente : l\'agent travaille.</li>'};
+function valide(li){if(!li||li._ok)return;li._ok=true;clearTimeout(li._t);li.classList.add('ok');li.querySelector('button').textContent='Validé ✓';ok++;g('pCount').textContent=ok+(ok>1?' validés':' validé');setTimeout(()=>{li.remove();vide()},380)}
+function pousse(a,k){const e=tray.querySelector('.vide');if(e)e.remove();const open=[...tray.children].filter(x=>!x._ok);if(open.length>=3)valide(open[0]);
+  const li=document.createElement('li');li.innerHTML=`<div><small>${esc(a[0])}</small><span>${esc(a[2])}</span></div><button type="button">Valider</button>`;tray.appendChild(li);li._t=setTimeout(()=>valide(li),5600);
+  [g('fanA'),g('fanB')].forEach(f=>{const p=f.children[k];if(p){p.classList.add('hot');setTimeout(()=>p.classList.remove('hot'),900)}})}
+tray.addEventListener('click',e=>{const b=e.target.closest('button');if(b)valide(b.closest('li'))});
+function fans(){const H=planes.offsetHeight,bot=g('pBot'),y0=Math.max(20,Math.min(H-20,bot.getBoundingClientRect().top+bot.offsetHeight/2-planes.getBoundingClientRect().top)),ys=lanes.map(l=>l.offsetTop-planes.offsetTop+l.offsetHeight/2);
+  [['fanA',1],['fanB',0]].forEach(([id,out])=>{const f=g(id),W=f.clientWidth;if(!W)return;f.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  f.innerHTML=ys.map(y=>out?`<path d="M0,${y0} C${W*.55},${y0} ${W*.45},${y} ${W},${y}"/>`:`<path d="M0,${y} C${W*.55},${y} ${W*.45},${H/2} ${W},${H/2}"/>`).join('')})}
+function charge(i){if(i===cur)return;cur=i;const A=AG[i];[...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));g('pName').textContent='Agent '+A.n;g('pDesc').textContent=A.d;g('pBot').innerHTML=BOT(A.c,A.v);
+  planes.innerHTML=A.a.map(a=>`<div class="lane"><b>${esc(a[0])}</b><span class="pc">0 %</span><span class="st">${esc(a[1])}…</span><div class="bar"><i></i></div></div>`).join('');lanes=[...planes.children];
+  st=A.a.map((a,k)=>({p:still?1:k*.17,hold:0}));[...tray.children].forEach(li=>{clearTimeout(li._t);li.remove()});vide();fans();
+  if(still)lanes.forEach((l,k)=>{l.classList.add('done');l.querySelector('.st').textContent=A.a[k][2];l.querySelector('.pc').textContent='✓';l.querySelector('i').style.width='100%'})}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b){picked=true;charge(+b.dataset.i)}});
+new ResizeObserver(fans).observe(g('pgrid'));charge(0);
+new IntersectionObserver(e=>vis=e[0].isIntersecting,{threshold:.15}).observe(g('pgrid'));
+if(!still){let last=performance.now(),rot=0;(function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;
+  rot+=dt;if(!picked&&rot>17){rot=0;charge((cur+1)%AG.length)}
+  const A=AG[cur].a;st.forEach((s,k)=>{const l=lanes[k];if(s.hold>0){s.hold-=dt;if(s.hold<=0){s.p=0;l.classList.remove('done');l.querySelector('.st').textContent=A[k][1]+'…'}return}
+   s.p+=dt/DUR[k];if(s.p>=1){s.p=1;s.hold=1.9;l.classList.add('done');l.querySelector('.st').textContent=A[k][2];l.querySelector('.pc').textContent='✓';l.querySelector('i').style.width='100%';pousse(A[k],k);return}
+   l.querySelector('i').style.width=(s.p*100)+'%';l.querySelector('.pc').textContent=Math.round(s.p*100)+' %'})})(last)}
+}
 }
 </script>
 </body>
