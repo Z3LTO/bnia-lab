@@ -234,7 +234,7 @@ footer a{margin-left:20px}
 .sum li{display:flex;align-items:center;gap:9px}.sum li::before{content:"";width:7px;height:7px;border-radius:50%;background:#2EE6A6}.sum b{color:#F4F5F7;font-weight:600}
 
 /* Sites vitrines (repris de la première version) */
-.vitrines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.vitrines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
 .vitrines figure{background:var(--blanc);border-radius:20px;overflow:hidden;box-shadow:var(--bord);transition:transform .25s}
 .vitrines figure:hover{transform:translateY(-4px)}
 .vitrines img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top left}
@@ -248,7 +248,7 @@ footer a{margin-left:20px}
 
 @media (max-width:1040px){.pgrid{grid-template-columns:minmax(0,1fr);gap:14px}.pfan{display:none}.phub{display:grid;grid-template-columns:84px minmax(0,1fr);text-align:left;justify-items:start;align-items:center;gap:6px 16px}.phub .bot{grid-row:1/4;width:84px;height:84px}.phub p{min-height:0}
   .ptabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin:30px -18px 22px;padding:0 18px}.ptabs::-webkit-scrollbar{display:none}.ptabs button{flex:none}}
-@media (max-width:900px){.reel-in{grid-template-columns:1fr;gap:36px}.vitrines{grid-template-columns:1fr 1fr}.wall{grid-template-columns:repeat(2,1fr);inset:-20% -40%}.veil{background:linear-gradient(0deg,#0B1015F7 0%,#0B1015E6 60%,#0B1015B3 100%),radial-gradient(70% 40% at 90% 5%,#2EE6A633,transparent 70%)}}
+@media (max-width:900px){.reel-in{grid-template-columns:1fr;gap:36px}.vitrines{grid-template-columns:1fr}.wall{grid-template-columns:repeat(2,1fr);inset:-20% -40%}.veil{background:linear-gradient(0deg,#0B1015F7 0%,#0B1015E6 60%,#0B1015B3 100%),radial-gradient(70% 40% at 90% 5%,#2EE6A633,transparent 70%)}}
 @media (max-width:600px){.reel{border-radius:26px;padding:44px 18px 40px}.hero{padding-top:4px}.demo .wrap,.hero .wrap{padding:0 12px}.demo .wrap{padding:0 18px}.sum{flex-direction:column;align-items:flex-start;max-width:330px}.contact .boite{border-radius:26px}}
 @media (prefers-reduced-motion:reduce){.trk,.phub .bot,.pfan path{animation:none}}
 @media (max-width:900px){
@@ -363,11 +363,10 @@ footer a{margin-left:20px}
   </div>
   <div class="vitrines">
     <figure><img src="horizon.jpg" alt="Démo Horizon Immobilier" width="1200" height="900" loading="lazy"><figcaption><b>Horizon Immobilier</b>Agence immobilière</figcaption></figure>
-    <figure><img src="braise.jpg" alt="Démo Maison Braise" width="1200" height="900" loading="lazy"><figcaption><b>Maison Braise</b>Restaurant</figcaption></figure>
     <figure><img src="rives.jpg" alt="Démo Atelier Rives" width="1200" height="900" loading="lazy"><figcaption><b>Atelier Rives</b>Artisan rénovation</figcaption></figure>
-    <figure><img src="ferrand.jpg" alt="Démo Ferrand Industrie" width="1200" height="900" loading="lazy"><figcaption><b>Ferrand Industrie</b>PME industrielle</figcaption></figure>
+    <figure><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon, l'assistant administratif : la journée avec les tâches à valider" width="1200" height="900" loading="lazy"></a><figcaption><b>Tampon</b>Application administrative · en ligne</figcaption></figure>
   </div>
-  <p class="note">Des démos d'entreprises fictives, prêtes à adapter à votre image.</p>
+  <p class="note">Horizon et Atelier Rives sont des démos d'entreprises fictives, prêtes à adapter à votre image. Tampon est notre application, déjà en ligne.</p>
 </div></section>
 
 <section class="principe"><div class="wrap">
