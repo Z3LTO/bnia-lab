@@ -250,6 +250,33 @@ footer a{margin-left:20px}
 @media (max-width:900px){.reel-in{grid-template-columns:1fr;gap:36px}.vitrines{grid-template-columns:1fr 1fr}.wall{grid-template-columns:repeat(2,1fr);inset:-20% -40%}.veil{background:linear-gradient(0deg,#0B1015F7 0%,#0B1015E6 60%,#0B1015B3 100%),radial-gradient(70% 40% at 90% 5%,#2EE6A633,transparent 70%)}}
 @media (max-width:600px){.reel{border-radius:26px;padding:44px 18px 40px}.hero{padding-top:4px}.demo .wrap,.hero .wrap{padding:0 12px}.demo .wrap{padding:0 18px}.sum{flex-direction:column;align-items:flex-start;max-width:330px}.contact .boite{border-radius:26px}}
 @media (prefers-reduced-motion:reduce){.trk,.phub .bot,.pfan path{animation:none}}
+
+/* Réseaux en automatique : la publication du matin de Cryptotidien */
+.auto{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.surt{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--vert);margin-bottom:16px}
+#reseaux h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--vert);letter-spacing:0}
+.chiffres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.chiffres div{background:var(--blanc);box-shadow:var(--bord);border-radius:18px;padding:16px}
+.chiffres b{display:block;font:700 34px/1 'Plus Jakarta Sans',sans-serif}.chiffres span{font-size:14px;color:var(--gris);line-height:1.35;display:block;margin-top:6px}
+.pub{background:#0B1015;color:#F4F5F7;border-radius:28px;padding:22px;box-shadow:0 30px 80px -24px #2EE6A666}
+.pub-hd{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #ffffff1a}
+.pub-hd .av{color:#C9D3DB}.pub-hd .av::after{box-shadow:0 0 0 2.5px #0B1015;background:#2EE6A6}
+.pub-hd b{display:block;font-size:17px}.pub-hd span{font-size:13.5px;color:#9BFFDA}
+.pubs{list-style:none;display:grid;gap:10px;margin-top:16px}
+.pubs li{display:flex;align-items:center;gap:14px;background:#151C23;border:1px solid #ffffff14;border-radius:16px;padding:12px 14px;transition:border-color .3s,background .3s}
+.pubs li i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 12px var(--c)}
+.pubs li div{flex:1}.pubs li b{display:block;font-size:15.5px}.pubs li span{font-size:13.5px;color:#A9B6BF}
+.pubs li em{font-style:normal;font-size:13px;font-weight:600;color:#A9B6BF;white-space:nowrap}
+.pubs li.encours em{color:#5BC0FF}.pubs li.ok{border-color:#2EE6A680;background:#13201B}.pubs li.ok em{color:#2EE6A6}
+/* Intégrations */
+.integ{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.igrp{background:var(--blanc);box-shadow:var(--bord);border-radius:22px;padding:20px}
+.igrp b{display:block;font-size:15px;color:var(--vert);margin-bottom:12px}
+.igrp ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.igrp li{font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px;background:var(--bulle)}
+@media (max-width:1040px){.integ{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.auto{grid-template-columns:1fr;gap:36px}}
+@media (max-width:600px){.integ,.chiffres{grid-template-columns:1fr}.chiffres div{display:flex;align-items:center;gap:14px}.chiffres span{margin:0}}
 @media (max-width:900px){
   .detail,.ben .wrap{grid-template-columns:1fr;gap:36px}
   .equipe,.trois,.real{grid-template-columns:1fr 1fr}
@@ -278,8 +305,8 @@ footer a{margin-left:20px}
 <nav><div class="wrap">
   <a class="logo" href="#">bn<i>IA</i></a>
   <ul>
-    <li><a href="#equipe">Les agents</a></li>
-    <li><a href="#aussi">Sites et applis</a></li>
+    <li><a href="#demo">Les agents</a></li><li><a href="#reseaux">Réseaux</a></li>
+    <li><a href="#integrations">Intégrations</a></li>
     <li><a href="#etapes">Comment ça se passe</a></li>
     <li><a href="#faq">Questions</a></li>
     <li><button class="mode" id="mode" type="button" aria-label="Passer en mode sombre"><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></li>
@@ -335,12 +362,27 @@ footer a{margin-left:20px}
   <ul class="sum"><li><b>Un agent</b> pour plusieurs tâches</li><li><b>Branché</b> sur vos outils actuels</li><li><b>Rien ne part</b> sans votre validation</li></ul>
 </div></section>
 
-<section id="equipe"><div class="wrap">
-  <h2>Des agents pour les tâches qui vous prennent du temps</h2>
-  <p class="lead">Chaque agent a un métier. On assemble ceux dont vous avez besoin, réglés sur votre façon de travailler et branchés sur vos outils (mail, agenda, Instagram, fiche Google, tableur).</p>
-  <div class="equipe" id="cartes" role="group" aria-label="Choisissez un agent"></div>
-  <div class="detail" id="detail" aria-live="polite"></div>
-  <p class="note">Ces agents sont des exemples : chez vous, ils portent les tâches et le ton de votre entreprise.</p>
+<section id="reseaux"><div class="wrap">
+  <div class="auto">
+    <div>
+      <p class="surt">Réseaux sociaux en pilote automatique</p>
+      <h2>Vos réseaux vivent tous les jours. <em>Sans vous.</em></h2>
+      <p class="lead">Un agent rédige, crée les visuels et les vidéos, puis publie sur tous vos réseaux à l'heure prévue. Notre média Cryptotidien tourne comme ça : chaque matin, sans un seul clic.</p>
+      <div class="chiffres"><div><b>5-6</b><span>publications chaque matin</span></div><div><b>4</b><span>canaux : site, Instagram, TikTok, YouTube</span></div><div><b>0</b><span>clic de notre part</span></div></div>
+      <a class="btn plein" style="margin-top:30px" href="https://z3lto.github.io/Cryptotidien-/liens/" target="_blank" rel="noopener">Voir Cryptotidien en vrai</a>
+    </div>
+    <div class="pub" aria-label="Exemple : la publication automatique du matin de Cryptotidien">
+      <div class="pub-hd"><span class="av" id="avSocial"></span><div><b>Agent Social · Cryptotidien</b><span id="pubEtat">Publication du matin, 6 h 13</span></div></div>
+      <ol class="pubs" id="pubs"><li style="--c:#C6FF3D"><i></i><div><b>Site Cryptotidien</b><span>Résumé du jour en ligne</span></div><em>En file</em></li><li style="--c:#FF6FB5"><i></i><div><b>Instagram</b><span>Post du jour</span></div><em>En file</em></li><li style="--c:#FF6FB5"><i></i><div><b>Instagram</b><span>Story</span></div><em>En file</em></li><li style="--c:#FF6FB5"><i></i><div><b>Instagram</b><span>Réel</span></div><em>En file</em></li><li style="--c:#5BC0FF"><i></i><div><b>TikTok</b><span>Vidéo du jour</span></div><em>En file</em></li><li style="--c:#FF5A5A"><i></i><div><b>YouTube</b><span>Short, un jour sur deux</span></div><em>En file</em></li></ol>
+    </div>
+  </div>
+</div></section>
+
+<section id="integrations" style="padding-top:20px"><div class="wrap">
+  <h2>Branché sur les outils que vous utilisez déjà</h2>
+  <p class="lead">Vos agents et vos applis se connectent à vos outils actuels. Pas besoin de tout changer : on part de ce que vous avez.</p>
+  <div class="integ"><div class="igrp"><b>Messagerie</b><ul><li>Gmail</li><li>Outlook</li><li>Formulaire du site</li></ul></div><div class="igrp"><b>Agenda et fichiers</b><ul><li>Google Agenda</li><li>Google Drive</li><li>Google Sheets</li><li>Excel</li></ul></div><div class="igrp"><b>Réseaux sociaux</b><ul><li>Instagram</li><li>Facebook</li><li>TikTok</li><li>YouTube</li><li>LinkedIn</li></ul></div><div class="igrp"><b>Visibilité</b><ul><li>Fiche Google</li><li>Google Maps</li><li>Avis clients</li></ul></div><div class="igrp"><b>Gestion</b><ul><li>Devis et factures</li><li>Paiement en ligne</li><li>Base de données clients</li></ul></div></div>
+  <p class="note">Exemples d'outils qu'on peut connecter. On vérifie ensemble pendant l'audit ce qui est possible avec les vôtres.</p>
 </div></section>
 
 <section id="aussi" style="padding-top:10px"><div class="wrap">
@@ -488,17 +530,6 @@ const BOT=(c,v)=>{const k='#0B1015',o='currentColor',e='#9BFFDA',f=`style="fill:
    `<path d="M24 9V4" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/><rect x="20.5" y="0.5" width="7" height="4.5" rx="1.5" ${f} stroke="${o}" stroke-width="1.5"/>`,
    `<path d="M24 9V4" stroke="${o}" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="3.5" r="2.8" ${f} stroke="${o}" stroke-width="1.6"/><path d="M19 44l5-3 5 3-5 3z" fill="${o}"/>`][v%6];
   return `<svg viewBox="0 0 48 48" aria-hidden="true">${top}<rect x="3.5" y="20" width="5" height="10" rx="2.5" fill="${o}"/><rect x="39.5" y="20" width="5" height="10" rx="2.5" fill="${o}"/><rect x="7.5" y="9" width="33" height="31" rx="11" ${f} stroke="${o}" stroke-width="2"/><rect x="11" y="11.5" width="8" height="2.4" rx="1.2" fill="#fff" opacity=".5"/><rect x="12" y="15.5" width="24" height="17" rx="7" fill="${k}"/>${eyes}<path d="M21.5 28.5q2.5 1.8 5 0" stroke="${e}" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;};
-let cur=1;
-function cartes(){
-  $('cartes').innerHTML=A.map((a,i)=>`<button class="carte" style="--c:${a[3]}" aria-pressed="${i===cur}" data-i="${i}"><span class="hd"><span class="av g">${BOT(a[3],i)}</span><span><b>${esc(a[1])}</b><span>${esc(a[2])}</span></span></span><p>${esc(a[4])}</p></button>`).join('');
-}
-function detail(){
-  const a=A[cur];
-  $('detail').innerHTML=`<div><span class="av g">${BOT(a[3],cur)}</span><h3 style="margin-top:16px;font-size:32px">${esc(a[1])}, ${esc(a[2].toLowerCase())}</h3><ul>${a[6].map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="btn menthe" style="margin-top:26px" href="#contact">Je veux ${esc(a[1])}</a></div>
-  <div class="fil">${a[5].map(m=>`<p class="msg ${m[0]}">${esc(m[1])}</p>`).join('')}</div>`;
-}
-$('cartes').addEventListener('click',e=>{const b=e.target.closest('.carte');if(!b)return;cur=+b.dataset.i;cartes();detail();if(innerWidth<900)$('detail').scrollIntoView({block:'nearest'})});
-cartes();detail();
 $('avMax').innerHTML=BOT(A[1][3],1);
 $('pile').innerHTML=A.map((a,i)=>`<span class="av">${BOT(a[3],i)}</span>`).join('');
 
@@ -517,6 +548,20 @@ const fil=$('filHero'),msgs=[...fil.children];
 const go=()=>{msgs.forEach((m,i)=>setTimeout(()=>m.classList.add('vu'),300+i*900));setTimeout(()=>{msgs.forEach(m=>m.classList.remove('vu'));setTimeout(go,600)},300+msgs.length*900+5000)};
 if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))msgs.forEach(m=>m.classList.add('vu'));
 else{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();go()}},{threshold:.4});io.observe(fil)}
+// Réseaux : les publications du matin partent une à une (exemple rejoué en boucle).
+{const L=[...document.querySelectorAll('#pubs li')],etat=$('pubEtat'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ $('avSocial').innerHTML=BOT('#C6FF3D',2);
+ const fin=()=>{L.forEach(l=>{l.className='ok';l.querySelector('em').textContent='Publié ✓'});etat.textContent='Tout est publié, 6 h 13'};
+ if(still)fin();else{let k=0,on=false;const n=L.length;
+  // k : 0..n-1 publie la ligne k ; n..n+2 tout est publié ; puis on recommence
+  setInterval(()=>{if(!on||document.hidden)return;
+   if(k===0){L.forEach(l=>{l.className='';l.querySelector('em').textContent='En file'});etat.textContent='Publication du matin, 6 h 13'}
+   if(k>0&&k<=n){L[k-1].className='ok';L[k-1].querySelector('em').textContent='Publié ✓'}
+   if(k<n){L[k].className='encours';L[k].querySelector('em').textContent='Envoi…'}
+   if(k===n)etat.textContent='Tout est publié, 6 h 13';
+   k=(k+1)%(n+4)},1100);
+  new IntersectionObserver(e=>on=e[0].isIntersecting,{threshold:.3}).observe($('pubs'))}}
+
 // Démo : un agent, quatre tâches menées de front, vous validez. Exemples fictifs.
 {const g=$,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const AG=[{n:'Administratif',c:'var(--violet)',v:4,d:'Le quotidien du bureau, tenu à jour sans y penser.',a:[['Emails','Trie la boîte de réception','Réponse à un client prête'],['Factures','Enregistre une facture fournisseur','Facture à payer avant vendredi'],['Agenda','Cherche un créneau de rendez-vous','Créneau proposé : jeudi 14 h'],['Relances','Repère une facture impayée','Relance de paiement prête']]},
