@@ -3,8 +3,8 @@
   "short_name": "Tampon",
   "description": "Factures, devis, relances et dates limites : Tampon prépare, vous validez.",
   "lang": "fr",
-  "start_url": "/bnia-lab/tampon/",
-  "scope": "/bnia-lab/tampon/",
+  "start_url": "/tampon/",
+  "scope": "/tampon/",
   "display": "standalone",
   "background_color": "#F6F5F2",
   "theme_color": "#1E4D3A",
@@ -33,5 +33,5 @@
       "type": "image/png"
     }
   ],
-  "id": "/bnia-lab/tampon/"
+  "id": "/tampon/"
 }
