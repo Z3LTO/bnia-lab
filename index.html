@@ -183,6 +183,8 @@ footer a{margin-left:20px}
 .aussi.quatre>*,.real.quatre>*,section .vitrines>*{flex:0 0 84%;scroll-snap-align:start}
 .offre{padding:22px}
 .glisse{display:block}
+#offre .aussi.quatre{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:24px 0 0;padding:0;gap:10px}
+#offre .offre{padding:16px}#offre .offre h3{font-size:17px;line-height:1.2}#offre .offre ul,#offre .offre .ex{display:none}#offre .gain{font-size:12px}#offre .glisse{display:none}
 .scene{display:none}
 .reel-in .lead{font-size:17px}
 .etapes{grid-template-columns:1fr 1fr!important;gap:22px 14px;margin-top:30px}
@@ -338,7 +340,6 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
       <a class="btn verre" href="#offre">Voir ce qu'on fait</a>
     </div>
     <small>Par Instagram ou par mail, sans rendez-vous téléphonique.</small>
-    <div class="ligne"><span class="pile" id="pile"></span><span><span class="pouls"></span><b>6 agents</b> prêts à rejoindre votre entreprise</span></div>
   </div>
   <div class="scene">
   <div class="notif n0" aria-hidden="true"></div><div class="notif n1" aria-hidden="true"></div><div class="notif n2" aria-hidden="true"></div>
@@ -396,19 +397,20 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <p class="lead">Estimation pour une entreprise de 1 à 5 personnes, recalculée avec vos chiffres pendant l'audit.</p>
   <div class="gtab" role="table" aria-label="Temps passé par semaine, aujourd'hui et avec bnIA">
     <div class="gl gh" role="row"><span role="columnheader">Tâche</span><span role="columnheader">Avant</span><span role="columnheader">Avec bnIA</span></div>
-    <div class="gl" role="row"><span role="cell">Mails et messages clients</span><span role="cell">4 h</span><span role="cell">1 h</span></div>
-    <div class="gl" role="row"><span role="cell">Devis, factures et relances</span><span role="cell">3 h</span><span role="cell">45 min</span></div>
-    <div class="gl" role="row"><span role="cell">Publications sur les réseaux</span><span role="cell">3 h</span><span role="cell">30 min</span></div>
-    <div class="gl" role="row"><span role="cell">Prospection</span><span role="cell">3 h</span><span role="cell">45 min</span></div>
-    <div class="gl" role="row"><span role="cell">Agenda et administratif</span><span role="cell">2 h</span><span role="cell">30 min</span></div>
-    <div class="gl gt" role="row"><span role="cell">Total</span><span role="cell">15 h</span><span role="cell">3 h 30</span></div>
+    <div class="gl" role="row"><span role="cell">Mails et messages clients</span><span role="cell">3 h</span><span role="cell">1 h 30</span></div>
+    <div class="gl" role="row"><span role="cell">Devis, factures et relances</span><span role="cell">2 h</span><span role="cell">1 h</span></div>
+    <div class="gl" role="row"><span role="cell">Publications sur les réseaux</span><span role="cell">2 h</span><span role="cell">45 min</span></div>
+    <div class="gl" role="row"><span role="cell">Prospection</span><span role="cell">2 h</span><span role="cell">1 h</span></div>
+    <div class="gl" role="row"><span role="cell">Agenda et administratif</span><span role="cell">1 h</span><span role="cell">30 min</span></div>
+    <div class="gl gt" role="row"><span role="cell">Total</span><span role="cell">10 h</span><span role="cell">4 h 45</span></div>
   </div>
-  <p class="gbig"><b>Environ 11 h 30</b> rendues chaque semaine, soit près d'<b>une journée et demie</b> pour vos clients, votre terrain ou vous.</p>
+  <p class="gbig"><b>Environ 5 h</b> rendues chaque semaine, soit plus d'<b>une demi-journée</b> pour vos clients, votre terrain ou vous.</p>
 </div></section>
 
 <section class="demo" id="demo"><div class="wrap">
   <h2>Un seul agent, <em>plusieurs tâches</em> menées en même temps.</h2>
   <p class="lead">Branché sur vos outils, il avance sur plusieurs dossiers de front, jour et nuit. Il prépare, vous validez. Choisissez un agent pour le voir travailler.</p>
+  <div class="ligne" style="justify-content:center;margin:18px 0 26px"><span class="pile" id="pile"></span><span><span class="pouls"></span><b style="color:#fff">6 agents</b> prêts à rejoindre votre entreprise</span></div>
   <div class="ptabs" id="ptabs" role="tablist" aria-label="Choisir un agent"></div>
   <div class="pgrid" id="pgrid">
     <div class="phub"><span class="bot" id="pBot"></span><b id="pName"></b><p id="pDesc"></p><span class="pbadge">4 tâches en même temps</span></div>
@@ -429,7 +431,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <div class="vitrines">
     <figure><img src="horizon.jpg" alt="Démo Horizon Immobilier" width="1200" height="900" loading="lazy"><figcaption><b>Horizon Immobilier</b>Agence immobilière</figcaption></figure>
     <figure><img src="rives.jpg" alt="Démo Atelier Rives" width="1200" height="900" loading="lazy"><figcaption><b>Atelier Rives</b>Artisan rénovation</figcaption></figure>
-    <figure><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon, l'assistant administratif : la journée avec les tâches à valider" width="1200" height="900" loading="lazy"></a><figcaption><b>Tampon</b>Application administrative · en ligne</figcaption></figure>
+    <figure><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon, votre assistant au quotidien : la journée avec les tâches à valider" width="1200" height="900" loading="lazy"></a><figcaption><b>Tampon</b>Application administrative · en ligne</figcaption></figure>
   </div>
   <p class="note">Horizon et Atelier Rives sont des démos d'entreprises fictives, prêtes à adapter à votre image. Tampon est notre application, déjà en ligne.</p>
 </div></section>
@@ -459,7 +461,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <div class="real quatre">
     <article class="projet" style="--c1:#1E4D3A80;--c2:#2EE6A655;--c3:#9BE7C4">
       <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>tampon.bnia.fr</div><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon : la journée de l'entrepreneur avec les tâches à valider" width="1200" height="900" loading="lazy"></a></div></div>
-      <div class="legende"><span class="puce">En ligne</span><b>Tampon, l'assistant administratif</b><span>Devis, factures, relances et échéances pour les indépendants et les TPE. Tampon prépare, l'entrepreneur valide.</span><span class="gainh">Jusqu'à 3 h de paperasse en moins par semaine*</span></div>
+      <div class="legende"><span class="puce">En ligne</span><b>Tampon, votre assistant au quotidien</b><span>Devis, factures, relances et échéances pour les indépendants et les TPE. Tampon prépare, l'entrepreneur valide.</span><span class="gainh">Jusqu'à 3 h d'administratif en moins par semaine*</span></div>
     </article>
     <article class="projet" style="--c1:#C6FF3D59;--c2:#8B5CFF80;--c3:#C6FF3D">
       <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Cryptotidien</div><img src="cryptotidien.jpg" alt="Site Cryptotidien : page d'accueil avec le résumé crypto du jour" width="1200" height="900" loading="lazy"></div></div>
@@ -561,7 +563,7 @@ function detail(){
 if($('cartes')){$('cartes').addEventListener('click',e=>{const b=e.target.closest('.carte');if(!b)return;cur=+b.dataset.i;cartes();detail();if(innerWidth<900)$('detail').scrollIntoView({block:'nearest'})});
 cartes();detail();}
 $('avMax').innerHTML=BOT(A[1][3],1);
-$('pile').innerHTML=A.map((a,i)=>`<span class="av">${BOT(a[3],i)}</span>`).join('');
+if($('pile'))$('pile').innerHTML=A.map((a,i)=>`<span class="av">${BOT(a[3],i)}</span>`).join('');
 
 // Notifications : ce que font les agents, en continu autour du téléphone (exemples).
 const N=[[0,'3 messages Instagram répondus'],[2,'Post avant/après programmé jeudi 18 h'],[3,'Avis 5 étoiles : réponse prête'],[4,'12 mails classés, 2 factures à payer'],[0,'Rendez-vous posé samedi 10 h'],[5,'Point de la semaine prêt'],[2,'Story du jour prête à valider'],[1,'Devis terrasse prêt à relire']];
