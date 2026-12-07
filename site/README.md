@@ -2,7 +2,7 @@
 
 Source Next.js + Tailwind de la page d'accueil de bnia.lab, exportée en site statique.
 Les fichiers construits sont copiés à la racine du dépôt, où GitHub Pages les sert
-(à côté de `tampon/` et `courtier/`, qui ne sont pas touchés).
+(à côté de `tampon/`, qui n'est pas touché).
 
 ## À compléter
 
