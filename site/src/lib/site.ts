@@ -3,8 +3,8 @@
 /** Adresse mail pro. Laisser vide tant qu'elle n'existe pas : le site renvoie alors vers Instagram. */
 export const CONTACT_EMAIL = "";
 
-export const INSTAGRAM_URL = "https://www.instagram.com/bnia.lab";
-export const INSTAGRAM_HANDLE = "@bnia.lab";
+export const INSTAGRAM_URL = "https://www.instagram.com/bnia.fr";
+export const INSTAGRAM_HANDLE = "@bnia.fr";
 
 /** Mentions légales : à remplir dès que l'activité est déclarée. */
 export const LEGAL = {
