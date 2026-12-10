@@ -310,6 +310,10 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   footer a{margin:0 16px 0 0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.anime .msg{opacity:1;transform:none}}
+/* Fond dynamique pleine largeur : plus de cadre arrondi, le fond va d'un bord à l'autre (contenu toujours aligné sur la grille) */
+.hero{padding:0}
+.reel{border-radius:0;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 50%));padding-bottom:110px}
+.reel::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;background:linear-gradient(transparent,var(--brume));pointer-events:none}
 </style>
 <script>try{if(localStorage.getItem('bnia-mode')==='sombre')document.documentElement.dataset.mode='sombre'}catch(e){}</script>
 </head>
