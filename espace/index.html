@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mon espace · bnIA</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url(/fonts/jakarta-600.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Plus Jakarta Sans';src:url(/fonts/jakarta-800.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Geist';src:url(/fonts/geist-600.woff2) format('woff2');font-weight:600}
+:root{--fond:#07080B;--carte:#11161C;--trait:#222B34;--texte:#F4F5F7;--gris:#9AA6B0;--vert:#2EE6A6;--rouge:#FF6B6B}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fond);color:var(--texte);font:400 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:0 18px 60px}
+header{display:flex;align-items:center;gap:12px;height:64px;border-bottom:1px solid var(--trait);margin-bottom:22px}
+.logo{font:600 26px Geist,sans-serif;letter-spacing:-.04em;color:var(--texte);text-decoration:none}.logo i{font-style:normal;color:var(--vert)}
+header .nom{flex:1;color:var(--gris);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--trait);min-height:44px}
+.btn.v{background:var(--vert);color:#07080B}.btn.r{background:transparent;border:1px solid var(--trait);color:var(--gris)}
+.btn:disabled{opacity:.5}
+h1{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.sous{color:var(--gris);margin-bottom:22px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto}
+.tabs button{border:1px solid var(--trait);background:none;border-radius:999px;padding:9px 13px;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--gris)}
+.tabs button[aria-selected=true]{background:var(--texte);color:#07080B;border-color:var(--texte);font-weight:700}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:18px;margin-bottom:14px}
+.meta{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gris);margin-bottom:8px}
+.pastille{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#07080B;font-size:14px;flex:none}
+.carte h3{font-size:18px;margin-bottom:10px}
+.apercu{background:var(--fond);border-radius:14px;padding:14px;font-size:15px;color:#d5dce2;white-space:pre-wrap;margin-bottom:14px}
+.apercu b{color:var(--gris);font-weight:600}
+textarea{width:100%;min-height:140px;background:var(--fond);border:1px solid var(--vert);border-radius:14px;padding:14px;margin-bottom:14px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.vide{color:var(--gris);text-align:center;padding:40px 0}
+.agent{display:flex;align-items:center;gap:14px}.agent div{flex:1}.agent small{color:var(--gris);display:block}
+.inter{position:relative;width:52px;height:30px;border-radius:99px;background:var(--trait);border:0;cursor:pointer;flex:none}
+.inter::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--gris);transition:.2s}
+.inter[aria-checked=true]{background:var(--vert)}.inter[aria-checked=true]::after{left:25px;background:#07080B}
+.histo{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait);font-size:15px}
+.histo span:last-child{color:var(--gris);white-space:nowrap;font-size:13px}
+.statut{font-size:12px;border-radius:99px;padding:2px 8px;margin-left:6px}
+.s-faite,.s-validee{background:#1d3b31;color:var(--vert)}.s-refusee,.s-echec{background:#3b1d1d;color:var(--rouge)}
+.gain{font-size:40px;font-weight:800;color:var(--vert);line-height:1.1}
+form{display:grid;gap:12px;max-width:380px;margin-top:20px}
+form input{background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:13px 14px}
+.msg{color:var(--gris);font-size:14px;min-height:20px}.msg.err{color:var(--rouge)}
+.lien{color:var(--gris);font-size:14px;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0;text-align:left}
+[hidden]{display:none!important}
+</style></head>
+<body><div class="w">
+<header><a class="logo" href="/">bn<i>ia</i></a><span class="nom" id="nom"></span>
+  <select id="choixClient" hidden aria-label="Client"></select>
+  <button class="btn r" id="sortir" hidden>Déconnexion</button></header>
+
+<section id="ecranConnexion" hidden>
+  <h1>Mon espace</h1>
+  <p class="sous">Vos agents, ce qu'ils préparent et ce qu'ils ont fait pour vous.</p>
+  <form id="fConnexion">
+    <input type="email" id="mail" placeholder="Adresse mail" autocomplete="email" required>
+    <input type="password" id="mdp" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button class="btn v">Se connecter</button>
+    <button type="button" class="lien" id="oubli">Mot de passe oublié ?</button>
+    <p class="msg" id="msgConnexion"></p>
+  </form>
+  <form id="fNouveau" hidden>
+    <p>Choisissez votre nouveau mot de passe.</p>
+    <input type="password" id="mdp2" placeholder="Nouveau mot de passe (8 caractères minimum)" minlength="8" autocomplete="new-password" required>
+    <button class="btn v">Enregistrer</button>
+    <p class="msg" id="msgNouveau"></p>
+  </form>
+</section>
+
+<section id="ecranEspace" hidden>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="valider" aria-selected="true">À valider <span id="nbAttente"></span></button>
+    <button role="tab" data-v="agents" aria-selected="false">Mes agents</button>
+    <button role="tab" data-v="histo" aria-selected="false">Historique</button>
+  </div>
+  <div id="vValider"></div>
+  <div id="vAgents" hidden></div>
+  <div id="vHisto" hidden></div>
+</section>
+<p class="msg" id="msgGlobal"></p>
+</div>
+<script src="supabase.js"></script>
+<script>
+const sb = supabase.createClient('https://cxdcmaguipvztmctxkkh.supabase.co', 'sb_publishable_hRiEUv_4zV-tsojFGQTfMw_yaF0acgF',
+  {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce'}});
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const TYPES = {mail: 'Mail à envoyer', post: 'Publication', rdv: 'Rendez-vous', autre: 'Action'};
+const STATUTS = {validee: 'validée', refusee: 'refusée', faite: 'faite', echec: 'échec'};
+const CHAMPS = {a: 'À', objet: 'Objet', reseau: 'Réseau', quand: 'Quand', avec: 'Avec', lieu: 'Lieu', motif: 'Motif'};
+const TEXTE = ['texte', 'message'];  // le champ que le client peut corriger
+let clients = [], client = null, agents = [], actions = [], recup = false;
+
+const heures = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}` : `${m} min`;
+const quand = d => new Date(d).toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+function erreur(e) { $('msgGlobal').className = 'msg err'; $('msgGlobal').textContent = 'Erreur : ' + (e.message || e); }
+
+async function charger() {
+  $('msgGlobal').textContent = '';
+  const r = await sb.from('ec_clients').select('id,nom').order('nom');
+  if (r.error) return erreur(r.error);
+  clients = r.data;
+  if (!clients.length) { $('nom').textContent = 'Aucun espace rattaché à ce compte'; return; }
+  client = clients.find(c => c.id === localStorage.getItem('ec_client')) || clients[0];
+  const s = $('choixClient'); s.hidden = clients.length < 2; s.replaceChildren(...clients.map(c => new Option(c.nom, c.id, false, c.id === client.id)));
+  $('nom').textContent = clients.length < 2 ? client.nom : '';
+  const [g, a] = await Promise.all([
+    sb.from('ec_agents').select('*').eq('client_id', client.id).order('nom'),
+    sb.from('ec_actions').select('*').eq('client_id', client.id).order('cree_le', {ascending: false}).limit(200)]);
+  if (g.error || a.error) return erreur(g.error || a.error);
+  agents = g.data; actions = a.data;
+  rendre();
+}
+
+function rendre() {
+  const att = actions.filter(a => a.statut === 'en_attente');
+  $('nbAttente').textContent = att.length ? `(${att.length})` : '';
+  const agentDe = id => agents.find(g => g.id === id) || {nom: '?', couleur: '#9AA6B0'};
+  // À valider
+  const v = $('vValider'); v.replaceChildren();
+  if (!att.length) v.append(el('p', 'vide', 'Rien à valider pour le moment. Vos agents vous préviennent dès qu\'ils préparent quelque chose.'));
+  for (const a of att) {
+    const g = agentDe(a.agent_id), c = el('div', 'carte');
+    const m = el('div', 'meta'), p = el('span', 'pastille', g.nom[0]); p.style.background = g.couleur;
+    m.append(p, el('span', null, `${g.nom} · ${TYPES[a.type]} · ${quand(a.cree_le)}`));
+    const ap = el('div', 'apercu');
+    for (const [k, lib] of Object.entries(CHAMPS)) if (a.apercu[k]) { const l = el('div'); l.append(el('b', null, lib + ' : '), a.apercu[k]); ap.append(l); }
+    const cle = TEXTE.find(k => a.apercu[k]);
+    if (cle) { if (ap.childNodes.length) ap.append(document.createElement('br')); ap.append(a.apercu[cle]); }
+    const ta = document.createElement('textarea'); ta.hidden = true; ta.value = cle ? a.apercu[cle] : ''; ta.setAttribute('aria-label', 'Texte à corriger');
+    const bt = el('div', 'actions');
+    const bV = el('button', 'btn v', 'Valider'), bM = el('button', 'btn', 'Modifier'), bR = el('button', 'btn r', 'Refuser');
+    bV.onclick = () => decider(a, 'validee', !ta.hidden && cle ? {[cle]: ta.value} : null, bt);
+    bR.onclick = () => decider(a, 'refusee', null, bt);
+    bM.onclick = () => { ta.hidden = false; ap.hidden = true; bM.hidden = true; bV.textContent = 'Valider ma version'; ta.focus(); };
+    bM.hidden = !cle;
+    bt.append(bV, bM, bR);
+    c.append(m, el('h3', null, a.titre), ap, ta, bt); v.append(c);
+  }
+  // Mes agents
+  const ag = $('vAgents'); ag.replaceChildren();
+  if (!agents.length) ag.append(el('p', 'vide', 'Aucun agent pour l\'instant.'));
+  for (const g of agents) {
+    const c = el('div', 'carte agent'), p = el('span', 'pastille', g.nom[0]); p.style.background = g.couleur;
+    const t = el('div'); t.append(el('strong', null, g.nom), el('small', null, g.role + (g.actif ? '' : ' · en pause')));
+    const i = el('button', 'inter'); i.setAttribute('role', 'switch'); i.setAttribute('aria-checked', g.actif); i.setAttribute('aria-label', `${g.nom} actif`);
+    i.onclick = async () => { i.disabled = true; const r = await sb.rpc('ec_pause', {p_agent: g.id, p_actif: !g.actif}); if (r.error) return erreur(r.error); g.actif = r.data.actif; rendre(); };
+    c.append(p, t, i); ag.append(c);
+  }
+  // Historique
+  const h = $('vHisto'); h.replaceChildren();
+  const semaine = Date.now() - 7 * 864e5;
+  const min = actions.filter(a => ['faite', 'validee'].includes(a.statut) && new Date(a.cree_le) > semaine).reduce((s, a) => s + a.minutes, 0);
+  const tg = el('div', 'carte'); tg.append(el('div', 'meta', 'Temps gagné ces 7 derniers jours'), el('div', 'gain', heures(min))); h.append(tg);
+  const faits = actions.filter(a => a.statut !== 'en_attente');
+  if (!faits.length) h.append(el('p', 'vide', 'L\'historique de vos agents apparaîtra ici.'));
+  for (const a of faits) {
+    const l = el('div', 'histo'), t = el('span', null, `${agentDe(a.agent_id).nom} · ${a.titre}`);
+    t.append(el('span', 'statut s-' + a.statut, STATUTS[a.statut]));
+    l.append(t, el('span', null, quand(a.decide_le || a.cree_le))); h.append(l);
+  }
+}
+
+async function decider(a, decision, apercu, zone) {
+  zone.querySelectorAll('button').forEach(b => b.disabled = true);
+  const r = await sb.rpc('ec_decider', {p_action: a.id, p_decision: decision, p_apercu: apercu});
+  if (r.error) { zone.querySelectorAll('button').forEach(b => b.disabled = false); return erreur(r.error); }
+  Object.assign(a, r.data); rendre();
+}
+
+document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  for (const k of ['valider', 'agents', 'histo']) $('v' + k[0].toUpperCase() + k.slice(1)).hidden = b.dataset.v !== k;
+});
+$('choixClient').onchange = e => { localStorage.setItem('ec_client', e.target.value); charger(); };
+$('sortir').onclick = () => sb.auth.signOut();
+$('fConnexion').onsubmit = async e => {
+  e.preventDefault(); $('msgConnexion').className = 'msg'; $('msgConnexion').textContent = 'Connexion…';
+  const r = await sb.auth.signInWithPassword({email: $('mail').value.trim(), password: $('mdp').value});
+  if (r.error) { $('msgConnexion').className = 'msg err'; $('msgConnexion').textContent = 'Adresse ou mot de passe incorrect.'; }
+};
+$('oubli').onclick = async () => {
+  const mail = $('mail').value.trim();
+  if (!mail) { $('msgConnexion').textContent = 'Indiquez d\'abord votre adresse mail.'; return; }
+  const r = await sb.auth.resetPasswordForEmail(mail, {redirectTo: location.origin + location.pathname});
+  $('msgConnexion').className = r.error ? 'msg err' : 'msg';
+  $('msgConnexion').textContent = r.error ? 'Envoi impossible, réessayez plus tard.' : 'Si un compte existe, un lien vient de vous être envoyé par mail.';
+};
+$('fNouveau').onsubmit = async e => {
+  e.preventDefault();
+  const r = await sb.auth.updateUser({password: $('mdp2').value});
+  $('msgNouveau').className = r.error ? 'msg err' : 'msg';
+  $('msgNouveau').textContent = r.error ? 'Mot de passe refusé (8 caractères minimum).' : 'C\'est enregistré.';
+  if (!r.error) { recup = false; $('fNouveau').hidden = true; $('fConnexion').hidden = false; afficher(true); }
+};
+
+function afficher(connecte) {
+  $('ecranConnexion').hidden = connecte; $('ecranEspace').hidden = !connecte; $('sortir').hidden = !connecte;
+  if (!connecte) { $('nom').textContent = ''; $('choixClient').hidden = true; } else charger();
+}
+sb.auth.onAuthStateChange((ev, s) => {
+  if (ev === 'PASSWORD_RECOVERY') { recup = true; $('ecranConnexion').hidden = false; $('fConnexion').hidden = true; $('fNouveau').hidden = false; $('ecranEspace').hidden = true; return; }
+  if (!recup && (ev === 'INITIAL_SESSION' || ev === 'SIGNED_IN' || ev === 'SIGNED_OUT')) afficher(!!s);
+});
+</script>
+</body></html>
