@@ -142,7 +142,7 @@ h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;col
 .fenetre{height:100%;border-radius:12px 0 0 0;overflow:hidden;background:#1B232B;box-shadow:0 24px 50px -12px #000d,0 0 0 1px #ffffff14;transition:transform .35s}
 .projet:hover .fenetre{transform:translate(-6px,-6px)}
 .barre{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#232D36;font-size:11px;color:var(--gris);white-space:nowrap}
-.barre i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.barre i:nth-child(2){background:#FEBC2E}.barre i:nth-child(3){background:#28C840;margin-right:8px}
+.tgl i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.barre i:nth-child(2){background:#FEBC2E}.barre i:nth-child(3){background:#28C840;margin-right:8px}
 .fenetre img{display:block;width:100%;height:calc(100% - 28px);object-fit:cover;object-position:top left}
 .legende{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}
 .legende b{font-size:20px;font-family:'Plus Jakarta Sans',sans-serif}
@@ -168,16 +168,16 @@ footer a{margin-left:20px}
 /* Et aussi */
 .aussi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:48px}
 .prix{margin-top:22px;font-size:17px;color:var(--gris)}.prix b{color:var(--encre)}.prix span{display:block;font-size:13px;margin-top:4px}
-.gtab{margin-top:28px;max-width:760px;border-radius:22px;overflow:hidden;background:var(--blanc);box-shadow:var(--bord)}
-.gl{display:grid;grid-template-columns:1fr 130px 130px;padding:14px 22px;border-top:1px solid var(--trait);font-size:16px;color:var(--gris)}
-.gl span+span{text-align:right}.gl span:last-child{color:var(--vert);font-weight:600}
-.gh{border-top:0;font-weight:600;color:var(--encre);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
-.gt{font-weight:700;color:var(--encre);font-size:17px}
+
+
+
+
+
 .gbig{margin-top:22px;font-size:20px;color:var(--gris)}.gbig b{color:var(--encre)}
 .gainh{font-size:14px;font-weight:600;color:var(--vert)}
 .real.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:600px){.gl{grid-template-columns:1fr 70px 70px;padding:12px 14px;font-size:15px}.real.quatre{grid-template-columns:1fr}}
-.gl{font-variant-numeric:tabular-nums}
+@media (max-width:600px){.real.quatre{grid-template-columns:1fr}}
+
 @media (max-width:600px){
 .aussi.quatre,.real.quatre,section .vitrines{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scrollbar-width:none}
 .aussi.quatre::-webkit-scrollbar,.real.quatre::-webkit-scrollbar,.vitrines::-webkit-scrollbar{display:none}
@@ -191,7 +191,7 @@ footer a{margin-left:20px}
 .etapes{grid-template-columns:1fr 1fr!important;gap:22px 14px;margin-top:30px}
 .etapes li{padding-top:52px}.etapes li::before{width:40px;height:40px;font-size:18px}.etapes li::after{display:none}
 .etapes p{font-size:15px}.etapes em{display:none}
-.gh{font-size:12px}
+
 }
 .glisse{display:none;font-size:14px;color:var(--gris);margin-top:4px}
 .aussi.quatre{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px}
@@ -314,6 +314,13 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 .hero{padding:0}
 .reel{border-radius:0;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 50%));padding-bottom:110px}
 .reel::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;background:linear-gradient(transparent,var(--brume));pointer-events:none}
+/* Temps gagné : deux barres au lieu du tableau */
+.tg{margin-top:28px;max-width:760px;display:grid;gap:14px}
+.tgl{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:14px;font-size:15px;color:var(--gris)}
+.tgl .tgb{display:block;height:22px;border-radius:999px;background:var(--trait);width:var(--w)}
+.tgl.vert .tgb{background:var(--vert)}
+.tgl b{color:var(--encre);font-variant-numeric:tabular-nums}.tgl.vert b{color:var(--vert)}
+.gtags{margin-top:14px;font-size:14px;color:var(--gris)}
 </style>
 </head>
 <body>
@@ -399,15 +406,11 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 <section id="gain"><div class="wrap">
   <h2>Combien de temps vous gagnez sur une semaine</h2>
   <p class="lead">Estimation pour une entreprise de 1 à 5 personnes, recalculée avec vos chiffres pendant l'audit.</p>
-  <div class="gtab" role="table" aria-label="Temps passé par semaine, aujourd'hui et avec bnIA">
-    <div class="gl gh" role="row"><span role="columnheader">Tâche</span><span role="columnheader">Avant</span><span role="columnheader">Avec bnIA</span></div>
-    <div class="gl" role="row"><span role="cell">Mails et messages clients</span><span role="cell">3 h</span><span role="cell">1 h 30</span></div>
-    <div class="gl" role="row"><span role="cell">Devis, factures et relances</span><span role="cell">2 h</span><span role="cell">1 h</span></div>
-    <div class="gl" role="row"><span role="cell">Publications sur les réseaux</span><span role="cell">2 h</span><span role="cell">45 min</span></div>
-    <div class="gl" role="row"><span role="cell">Prospection</span><span role="cell">2 h</span><span role="cell">1 h</span></div>
-    <div class="gl" role="row"><span role="cell">Agenda et administratif</span><span role="cell">1 h</span><span role="cell">30 min</span></div>
-    <div class="gl gt" role="row"><span role="cell">Total</span><span role="cell">10 h</span><span role="cell">4 h 45</span></div>
+  <div class="tg" role="img" aria-label="Administratif par semaine : 10 h aujourd'hui, 4 h 45 avec bnIA">
+    <div class="tgl"><span>Aujourd'hui</span><em class="tgb" style="--w:100%"></em><b>10 h</b></div>
+    <div class="tgl vert"><span>Avec bnIA</span><em class="tgb" style="--w:47.5%"></em><b>4 h 45</b></div>
   </div>
+  <p class="gtags">Mails · devis et relances · réseaux · prospection · agenda</p>
   <p class="gbig"><b>Environ 5 h</b> rendues chaque semaine, soit plus d'<b>une demi-journée</b> pour vos clients, votre terrain ou vous.</p>
 </div></section>
 
@@ -464,19 +467,19 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
   <p class="glisse">Faites glisser →</p>
   <div class="real quatre">
     <article class="projet" style="--c1:#1E4D3A80;--c2:#2EE6A655;--c3:#9BE7C4">
-      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>tampon.bnia.fr</div><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon : la journée de l'entrepreneur avec les tâches à valider" width="1200" height="900" loading="lazy"></a></div></div>
+      <div class="vitrine"><div class="fenetre"><div class="tgl"><i></i><i></i><i></i>tampon.bnia.fr</div><a href="https://tampon.bnia.fr/" target="_blank" rel="noopener"><img src="tampon.jpg" alt="Tampon : la journée de l'entrepreneur avec les tâches à valider" width="1200" height="900" loading="lazy"></a></div></div>
       <div class="legende"><span class="puce">En ligne</span><b>Tampon, votre assistant au quotidien</b><span>Devis, factures, relances et échéances pour les indépendants et les TPE. Tampon prépare, l'entrepreneur valide.</span><span class="gainh">Jusqu'à 3 h d'administratif en moins par semaine*</span></div>
     </article>
     <article class="projet" style="--c1:#C6FF3D59;--c2:#8B5CFF80;--c3:#C6FF3D">
-      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Cryptotidien</div><img src="cryptotidien.jpg" alt="Site Cryptotidien : page d'accueil avec le résumé crypto du jour" width="1200" height="900" loading="lazy"></div></div>
+      <div class="vitrine"><div class="fenetre"><div class="tgl"><i></i><i></i><i></i>Cryptotidien</div><img src="cryptotidien.jpg" alt="Site Cryptotidien : page d'accueil avec le résumé crypto du jour" width="1200" height="900" loading="lazy"></div></div>
       <div class="legende"><span class="puce">Publié chaque matin</span><b>Cryptotidien, un média 100 % automatisé</b><span>Chaque jour, l'édition est rédigée puis publiée sur le site, Instagram et YouTube, sans intervention.</span><span class="gainh">Environ 7 h de rédaction et de publication en moins par semaine*</span></div>
     </article>
     <article class="projet" style="--c1:#2340FF80;--c2:#2EE6A666;--c3:#5BC0FF">
-      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Nos automatisations</div><img src="orion.jpg" alt="Le point d'Orion : synthèse de l'équipe d'agents, décisions et consignes" width="1200" height="900" loading="lazy"></div></div>
+      <div class="vitrine"><div class="fenetre"><div class="tgl"><i></i><i></i><i></i>Nos automatisations</div><img src="orion.jpg" alt="Le point d'Orion : synthèse de l'équipe d'agents, décisions et consignes" width="1200" height="900" loading="lazy"></div></div>
       <div class="legende"><span class="puce">Tourne tous les jours</span><b>Nos automatisations</b><span>Une équipe d'agents qui publie, vérifie, prépare la prospection ciblée, trie les mails et fait le point 3 fois par semaine.</span><span class="gainh">Plusieurs heures rendues chaque semaine*</span></div>
     </article>
     <article class="projet" style="--c1:#1470A680;--c2:#7C3AED55;--c3:#9FD3F0">
-      <div class="vitrine"><div class="fenetre"><div class="barre"><i></i><i></i><i></i>Toc &amp; Go</div><img src="tocandgo.jpg" alt="Toc &amp; Go : l'appli de prospection porte-à-porte, aperçu" width="1200" height="900" loading="lazy"></div></div>
+      <div class="vitrine"><div class="fenetre"><div class="tgl"><i></i><i></i><i></i>Toc &amp; Go</div><img src="tocandgo.jpg" alt="Toc &amp; Go : l'appli de prospection porte-à-porte, aperçu" width="1200" height="900" loading="lazy"></div></div>
       <div class="legende"><span class="puce">Prochainement</span><b>Toc &amp; Go, la prospection terrain</b><span>L'appli des agents immobiliers au porte-à-porte : chaque porte notée d'une seule main, sans géolocalisation, envoyée dans le CRM de l'agence.</span></div>
     </article>
   </div>
