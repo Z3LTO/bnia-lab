@@ -321,6 +321,14 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 .tgl.vert .tgb{background:var(--vert)}
 .tgl b{color:var(--encre);font-variant-numeric:tabular-nums}.tgl.vert b{color:var(--vert)}
 .gtags{margin-top:14px;font-size:14px;color:var(--gris)}
+/* Menu ☰ en haut à droite, quand les liens ne tiennent plus dans la barre */
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:22px;border:1px solid var(--trait)}
+.menu summary::-webkit-details-marker{display:none}
+.menu-l{position:absolute;right:0;top:52px;min-width:220px;display:grid;padding:8px;border-radius:16px;background:var(--brume);border:1px solid var(--trait);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.menu-l a{padding:12px 14px;border-radius:10px;text-decoration:none;font-size:16px}
+.menu-l a:hover{background:var(--trait)}
+@media (max-width:1000px){.menu{display:block}nav ul li:not(:last-child){display:none}nav .wrap{gap:12px}nav ul{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -336,6 +344,7 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
     <li><a href="#faq">Questions</a></li>
     <li><a class="btn plein" href="#contact">Demander un audit</a></li>
   </ul>
+  <details class="menu"><summary aria-label="Menu">☰</summary><div class="menu-l"><a href="#offre">Ce qu'on fait</a><a href="#gain">Temps gagné</a><a href="#demo">Les agents</a><a href="#aussi">Sites et applis</a><a href="#real">Réalisations</a><a href="#etapes">Comment ça se passe</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div></details>
 </div></nav>
 
 <header class="hero"><div class="wrap"><div class="reel">
@@ -615,6 +624,8 @@ if(!still){let last=performance.now(),rot=0;(function frame(now){requestAnimatio
    l.querySelector('i').style.width=(s.p*100)+'%';l.querySelector('.pc').textContent=Math.round(s.p*100)+' %'})})(last)}
 }
 }
+
+document.querySelectorAll('.menu-l a').forEach(a=>a.onclick=()=>setTimeout(()=>a.closest('details').open=false));
 </script>
 </body>
 </html>
