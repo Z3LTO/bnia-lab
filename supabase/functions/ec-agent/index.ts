@@ -16,7 +16,7 @@ const json = (b: unknown, s: number, h: Record<string, string>) =>
   new Response(JSON.stringify(b), { status: s, headers: { ...h, "Content-Type": "application/json" } });
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-type Agent = { id: string; client_id: string; nom: string; consignes: string; modele: string };
+type Agent = { id: string; client_id: string; nom: string; consignes: string; modele: string; regle: string; rythme: string; ec_clients: { nom: string; demo: boolean } };
 type Devis = { id: string; numero: string; pour_nom: string; pour_mail: string; objet: string; montant: number | null; envoye_le: string; nb_relances: number };
 
 async function claude(system: string, user: string, outil: Record<string, unknown>) {
@@ -39,32 +39,39 @@ const OUTIL_RELANCE = {
   name: "relance", description: "Le mail de relance que Max propose ; le client le relit et le valide avant envoi.",
   input_schema: { type: "object", properties: { objet: { type: "string" }, texte: { type: "string", description: "Corps du mail, 80 mots maximum, avec formule de politesse et signature." } }, required: ["objet", "texte"] },
 };
-async function max(agent: Agent, nomClient: string) {
+async function max(agent: Agent) {
+  const nomClient = agent.ec_clients.nom;
   const limite = new Date(Date.now() - 7 * 864e5);
   const { data: devis, error } = await admin.from("ec_devis").select("*").eq("client_id", agent.client_id).eq("statut", "envoye")
     .lte("envoye_le", limite.toISOString().slice(0, 10)).lt("nb_relances", 2).order("envoye_le").limit(10);
   if (error) throw error;
   const { data: ouvertes } = await admin.from("ec_actions").select("ref").eq("client_id", agent.client_id).in("statut", ["en_attente", "validee"]);
   const dejaPris = new Set((ouvertes || []).map((a: { ref: { devis?: string } }) => a.ref?.devis));
-  let crees = 0;
+  let crees = 0, aValider = 0;
   for (const d of (devis || []) as (Devis & { relance_le: string | null })[]) {
     if (dejaPris.has(d.id) || (d.relance_le && new Date(d.relance_le) > limite) || crees >= 5) continue;
     const jours = Math.round((Date.now() - new Date(d.envoye_le).getTime()) / 864e5);
     const r = await claude(
-      `Tu es Max, l'agent qui relance les devis de l'entreprise « ${nomClient} ». Tu écris un mail de relance court, poli et naturel, en français, au nom de l'entreprise. N'invente aucun chiffre, date ou remise absents des données. Consignes de l'entreprise : ${agent.consignes || "aucune"}`,
+      `Tu es Max, l'agent qui relance les devis de l'entreprise « ${nomClient} ». Tu écris un mail de relance court, poli et naturel, en français, au nom de l'entreprise, sans faute d'orthographe. N'invente aucun chiffre, date ou remise absents des données. Consignes de l'entreprise : ${agent.consignes || "aucune"}`,
       `Devis ${d.numero} envoyé il y a ${jours} jours à ${d.pour_nom} : « ${d.objet} »${d.montant ? `, ${d.montant} €` : ""}. ` +
         (d.nb_relances ? `C'est la ${d.nb_relances + 1}e relance : reste bref.` : "C'est la première relance."),
       OUTIL_RELANCE);
+    // Règle « automatique » : pas de validation ; client de démo = envoi simulé, sinon part dès que ses outils sont connectés
+    const auto = agent.regle === "auto", demo = agent.ec_clients.demo;
     const { error: e } = await admin.from("ec_actions").insert({
       client_id: agent.client_id, agent_id: agent.id, type: "mail", titre: `Relance du devis ${d.numero} (${d.pour_nom})`,
       apercu: { a: d.pour_mail, objet: String(r.objet).slice(0, 200), texte: String(r.texte).slice(0, 3000) }, ref: { devis: d.id }, minutes: 10,
+      ...(auto ? { statut: demo ? "faite" : "validee", decide_le: new Date().toISOString(),
+        note: demo ? "Automatique (démo) : envoi simulé, rien n'est parti." : "Automatique : part dès que vos outils seront connectés." } : {}),
     });
     if (e) throw e;
+    if (auto && demo) await admin.from("ec_devis").update({ relance_le: new Date().toISOString(), nb_relances: d.nb_relances + 1 }).eq("id", d.id);
+    else if (!auto) aValider++;
     crees++;
   }
-  return crees;
+  return { crees, aValider };
 }
-const MODELES: Record<string, (a: Agent, nom: string) => Promise<number>> = { max };
+const MODELES: Record<string, (a: Agent) => Promise<{ crees: number; aValider: number }>> = { max };
 
 async function prevenir(clientId: string, nomClient: string, n: number) {
   const pass = Deno.env.get("SMTP_PASS");
@@ -99,21 +106,24 @@ Deno.serve(async (req) => {
 
   let body: { client_id?: string } = {};
   try { body = await req.json(); } catch { /* vide */ }
-  let q = admin.from("ec_agents").select("id,client_id,nom,consignes,modele,ec_clients(nom)").eq("actif", true).not("modele", "is", null);
+  let q = admin.from("ec_agents").select("id,client_id,nom,consignes,modele,regle,rythme,ec_clients(nom,demo)").eq("actif", true).not("modele", "is", null);
   if (body.client_id) q = q.eq("client_id", body.client_id);
   const { data: agents, error } = await q;
   if (error) return json({ erreur: error.message }, 500, h);
 
   const bilan: Record<string, unknown>[] = [];
   const parClient = new Map<string, { nom: string; n: number }>();
-  for (const a of (agents || []) as unknown as (Agent & { ec_clients: { nom: string } })[]) {
+  // Rythme choisi par le client (les lancements manuels de l'admin l'ignorent) ; la tâche tourne de 8 h à 19 h
+  const heure = Number(new Intl.DateTimeFormat("fr-FR", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Paris" }).format(new Date()));
+  for (const a of (agents || []) as unknown as Agent[]) {
     const f = MODELES[a.modele];
     if (!f) continue;
+    if (!body.client_id && ((a.rythme === "matin" && heure !== 8) || (a.rythme === "soir" && heure !== 18))) continue;
     try {
-      const n = await f(a, a.ec_clients.nom);
-      bilan.push({ agent: a.nom, client: a.ec_clients.nom, crees: n });
+      const { crees, aValider } = await f(a);
+      bilan.push({ agent: a.nom, client: a.ec_clients.nom, crees, aValider });
       const c = parClient.get(a.client_id) || { nom: a.ec_clients.nom, n: 0 };
-      c.n += n; parClient.set(a.client_id, c);
+      c.n += aValider; parClient.set(a.client_id, c);
     } catch (e) { bilan.push({ agent: a.nom, client: a.ec_clients.nom, erreur: String((e as Error).message || e).slice(0, 200) }); }
   }
   const notifs: Record<string, string> = {};

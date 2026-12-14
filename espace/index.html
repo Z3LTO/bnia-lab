@@ -48,6 +48,11 @@ form input{background:var(--carte);border:1px solid var(--trait);border-radius:1
 .msg{color:var(--gris);font-size:14px;min-height:20px}.msg.err{color:var(--rouge)}
 .lien{color:var(--gris);font-size:14px;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0;text-align:left}
 [hidden]{display:none!important}
+.reglage{display:grid;gap:14px;margin-top:-6px}
+.reglage label{display:grid;gap:6px;font-size:14px;color:var(--gris)}
+.reglage textarea{min-height:110px;margin:0;border-color:var(--trait);color:var(--texte)}
+.reglage select{background:var(--fond);border:1px solid var(--trait);border-radius:12px;padding:12px;color:var(--texte)}
+.aide{font-size:13px;color:var(--gris)}.regl{color:var(--vert)!important;margin-top:2px}
 </style></head>
 <body><div class="w">
 <header><a class="logo" href="/">bn<i>ia</i></a><span class="nom" id="nom"></span>
@@ -94,6 +99,9 @@ const TYPES = {mail: 'Mail à envoyer', post: 'Publication', rdv: 'Rendez-vous',
 const STATUTS = {validee: 'validée', refusee: 'refusée', faite: 'faite', echec: 'échec'};
 const CHAMPS = {a: 'À', objet: 'Objet', reseau: 'Réseau', quand: 'Quand', avec: 'Avec', lieu: 'Lieu', motif: 'Motif'};
 const TEXTE = ['texte', 'message'];  // le champ que le client peut corriger
+let ouvert = null;
+const REGLES = {valider: 'Je valide chaque action', auto: 'Automatique'};
+const RYTHMES = {heure: 'Toutes les heures (8 h-19 h)', matin: 'Chaque matin à 8 h', soir: 'Chaque soir à 18 h'};
 let clients = [], client = null, agents = [], actions = [], recup = false, estAdmin = false;
 
 const heures = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}` : `${m} min`;
@@ -159,6 +167,27 @@ function rendre() {
     const i = el('button', 'inter'); i.setAttribute('role', 'switch'); i.setAttribute('aria-checked', g.actif); i.setAttribute('aria-label', `${g.nom} actif`);
     i.onclick = async () => { i.disabled = true; const r = await sb.rpc('ec_pause', {p_agent: g.id, p_actif: !g.actif}); if (r.error) return erreur(r.error); g.actif = r.data.actif; rendre(); };
     c.append(p, t, i); ag.append(c);
+    // Fiche de réglage : le client ajuste lui-même son agent
+    t.style.cursor = 'pointer'; t.setAttribute('role', 'button'); t.tabIndex = 0;
+    t.append(el('small', 'regl', `${REGLES[g.regle]} · ${RYTHMES[g.rythme]} · Régler ›`));
+    const f = el('form', 'carte reglage'); f.hidden = ouvert !== g.id;
+    const lab = (txt, ctrl) => { const l = el('label', null, txt); l.append(ctrl); return l; };
+    const ta = document.createElement('textarea'); ta.maxLength = 1500; ta.value = g.consignes || '';
+    ta.placeholder = 'Ex. : vouvoiement, ton chaleureux, signer « L\'équipe Dupont », ne jamais proposer de remise.';
+    const sel = (vals, v) => { const x = document.createElement('select'); x.append(...Object.entries(vals).map(([k, l]) => new Option(l, k, false, k === v))); return x; };
+    const sR = sel(REGLES, g.regle), sY = sel(RYTHMES, g.rythme);
+    const ok = el('button', 'btn v', 'Enregistrer'), msg = el('p', 'msg');
+    f.append(lab('Ses consignes', ta), lab('Avant d\'agir', sR), lab('Quand il travaille', sY),
+      el('p', 'aide', 'En automatique, l\'agent agit sans vous demander. Vous retrouvez tout dans l\'historique.'), ok, msg);
+    f.onsubmit = async e => {
+      e.preventDefault(); ok.disabled = true;
+      const r = await sb.rpc('ec_regler_agent', {p_agent: g.id, p_consignes: ta.value, p_regle: sR.value, p_rythme: sY.value});
+      ok.disabled = false;
+      if (r.error) { msg.className = 'msg err'; msg.textContent = r.error.message; return; }
+      Object.assign(g, r.data); ouvert = null; rendre();
+    };
+    t.onclick = t.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; ouvert = ouvert === g.id ? null : g.id; rendre(); };
+    ag.append(f);
   }
   // Historique
   const h = $('vHisto'); h.replaceChildren();
