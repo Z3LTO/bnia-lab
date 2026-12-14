@@ -39,6 +39,7 @@ textarea{width:100%;min-height:140px;background:var(--fond);border:1px solid var
 .inter[aria-checked=true]{background:var(--vert)}.inter[aria-checked=true]::after{left:25px;background:#07080B}
 .histo{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait);font-size:15px}
 .histo span:last-child{color:var(--gris);white-space:nowrap;font-size:13px}
+.note{display:block;color:var(--gris);font-size:13px;margin-top:2px}
 .statut{font-size:12px;border-radius:99px;padding:2px 8px;margin-left:6px}
 .s-faite,.s-validee{background:#1d3b31;color:var(--vert)}.s-refusee,.s-echec{background:#3b1d1d;color:var(--rouge)}
 .gain{font-size:40px;font-weight:800;color:var(--vert);line-height:1.1}
@@ -93,7 +94,7 @@ const TYPES = {mail: 'Mail à envoyer', post: 'Publication', rdv: 'Rendez-vous',
 const STATUTS = {validee: 'validée', refusee: 'refusée', faite: 'faite', echec: 'échec'};
 const CHAMPS = {a: 'À', objet: 'Objet', reseau: 'Réseau', quand: 'Quand', avec: 'Avec', lieu: 'Lieu', motif: 'Motif'};
 const TEXTE = ['texte', 'message'];  // le champ que le client peut corriger
-let clients = [], client = null, agents = [], actions = [], recup = false;
+let clients = [], client = null, agents = [], actions = [], recup = false, estAdmin = false;
 
 const heures = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}` : `${m} min`;
 const quand = d => new Date(d).toLocaleString('fr-FR', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
@@ -104,6 +105,7 @@ async function charger() {
   const r = await sb.from('ec_clients').select('id,nom').order('nom');
   if (r.error) return erreur(r.error);
   clients = r.data;
+  estAdmin = (await sb.rpc('ec_est_admin')).data === true;
   if (!clients.length) { $('nom').textContent = 'Aucun espace rattaché à ce compte'; return; }
   client = clients.find(c => c.id === localStorage.getItem('ec_client')) || clients[0];
   const s = $('choixClient'); s.hidden = clients.length < 2; s.replaceChildren(...clients.map(c => new Option(c.nom, c.id, false, c.id === client.id)));
@@ -144,6 +146,13 @@ function rendre() {
   // Mes agents
   const ag = $('vAgents'); ag.replaceChildren();
   if (!agents.length) ag.append(el('p', 'vide', 'Aucun agent pour l\'instant.'));
+  if (estAdmin) {  // admin bnIA : déclencher les agents sans attendre l'heure suivante
+    const b = el('button', 'btn', 'Lancer les agents maintenant');
+    b.onclick = async () => { b.disabled = true; b.textContent = 'Les agents travaillent…';
+      const r = await sb.functions.invoke('ec-agent', {body: {client_id: client.id}});
+      if (r.error) return erreur(r.error); await charger(); };
+    ag.append(b);
+  }
   for (const g of agents) {
     const c = el('div', 'carte agent'), p = el('span', 'pastille', g.nom[0]); p.style.background = g.couleur;
     const t = el('div'); t.append(el('strong', null, g.nom), el('small', null, g.role + (g.actif ? '' : ' · en pause')));
@@ -161,6 +170,7 @@ function rendre() {
   for (const a of faits) {
     const l = el('div', 'histo'), t = el('span', null, `${agentDe(a.agent_id).nom} · ${a.titre}`);
     t.append(el('span', 'statut s-' + a.statut, STATUTS[a.statut]));
+    if (a.note) t.append(el('small', 'note', a.note));
     l.append(t, el('span', null, quand(a.decide_le || a.cree_le))); h.append(l);
   }
 }
@@ -169,7 +179,12 @@ async function decider(a, decision, apercu, zone) {
   zone.querySelectorAll('button').forEach(b => b.disabled = true);
   const r = await sb.rpc('ec_decider', {p_action: a.id, p_decision: decision, p_apercu: apercu});
   if (r.error) { zone.querySelectorAll('button').forEach(b => b.disabled = false); return erreur(r.error); }
-  Object.assign(a, r.data); rendre();
+  Object.assign(a, r.data);
+  if (decision === 'validee') {  // l'agent exécute aussitôt ; si ça échoue, l'action reste « validée » et sera reprise
+    const x = await sb.functions.invoke('ec-executer', {body: {action: a.id}});
+    if (x.data?.action) Object.assign(a, x.data.action);
+  }
+  rendre();
 }
 
 document.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => {
