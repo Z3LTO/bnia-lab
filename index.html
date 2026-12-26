@@ -22,7 +22,7 @@
   --plein:#2EE6A6;--plein-ink:#07080B;--halo:radial-gradient(520px 420px at 78% 38%,#2EE6A640,transparent 70%),radial-gradient(460px 380px at 92% 85%,#7B6CFF40,transparent 70%),radial-gradient(420px 360px at 8% 95%,#5BC0FF2E,transparent 70%);--bord:none;--notif:#1C2630EE;--notif-ombre:0 14px 30px -12px #000;--vit:#0E141A;--pr-bg:#2EE6A6;--pr-ink:#07080B;--pr-lead:#0B3B2C;--pr-carte:#07080B;--pr-carte-ink:#F4F5F7}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth}
 body{background:var(--brume);color:var(--encre);font:400 18px/1.55 'Bricolage Grotesque',system-ui,sans-serif;font-variation-settings:'opsz' 16;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--vert);outline-offset:3px;border-radius:6px}
@@ -34,7 +34,7 @@ h3{font-size:22px;line-height:1.15;letter-spacing:-.015em}
 p.lead{font-size:clamp(19px,1.8vw,22px);max-width:34em;color:var(--gris);margin-top:22px}
 section{padding:110px 0}
 
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--brume) 88%,transparent);backdrop-filter:blur(10px)}
+nav{position:absolute;inset:0 0 auto;z-index:5}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .logo{font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:24px;text-decoration:none;letter-spacing:-.04em}
 .logo i{font-style:normal;color:var(--vert)}
@@ -312,7 +312,8 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.anime .msg{opacity:1;transform:none}}
 /* Fond dynamique pleine largeur : plus de cadre arrondi, le fond va d'un bord à l'autre (contenu toujours aligné sur la grille) */
 .hero{padding:0}
-.reel{border-radius:0;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 50%));padding-bottom:110px}
+.reel{border-radius:0;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 50%));padding-block:132px 110px}
+@media (max-width:600px){.reel{padding-top:112px}}
 .reel::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;background:linear-gradient(transparent,var(--brume));pointer-events:none}
 /* Temps gagné : deux barres au lieu du tableau */
 .tg{margin-top:28px;max-width:760px;display:grid;gap:14px}
