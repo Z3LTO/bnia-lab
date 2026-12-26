@@ -315,6 +315,9 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
 .reel{border-radius:0;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 50%));padding-block:132px 110px}
 @media (max-width:600px){.reel{padding-top:112px}}
 .reel::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;background:linear-gradient(transparent,var(--brume));pointer-events:none}
+/* Pourquoi bnIA : les quatre avantages */
+.atouts p{color:var(--gris);font-size:16px}
+@media (max-width:600px){.atouts{grid-template-columns:1fr;gap:12px;margin-top:28px}}
 /* Temps gagné : deux barres au lieu du tableau */
 .tg{margin-top:28px;max-width:760px;display:grid;gap:14px}
 .tgl{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:14px;font-size:15px;color:var(--gris)}
@@ -462,6 +465,17 @@ a.offre{text-decoration:none;color:inherit;transition:transform .25s}a.offre:hov
     <li><h3>Test</h3><p>Vous les utilisez en vrai, sur vos dossiers. On corrige tout ce qui gêne.</p><em>Vous : vous essayez et vous nous dites.</em></li>
     <li><h3>Validation définitive</h3><p>Quand tout vous convient, vos agents tournent au quotidien.</p><em>Vous : vous validez.</em></li>
   </ol>
+</div></section>
+
+<section id="pourquoi" style="padding-top:20px"><div class="wrap">
+  <h2>Pourquoi choisir bnIA</h2>
+  <p class="lead">Un interlocuteur qui vous connaît, pas une plateforme de plus.</p>
+  <div class="aussi atouts">
+    <div class="offre" style="--c:var(--vert)"><span class="gain">Proximité</span><h3>Tout près de chez vous</h3><p>Basé à côté de La Rochelle, on s'adresse d'abord aux entreprises d'ici. Vous savez qui s'occupe de votre projet.</p></div>
+    <div class="offre" style="--c:var(--bleu)"><span class="gain">Sur mesure</span><h3>Fait pour vous, pas pour tout le monde</h3><p>On part de vos journées et de vos outils actuels. Vous ne payez que ce qui vous sert.</p></div>
+    <div class="offre" style="--c:var(--violet)"><span class="gain">Rapidité</span><h3>Du concret, vite</h3><p>Pas de projet qui s'éternise : on commence par la tâche qui vous prend le plus de temps, et vous la testez en vrai.</p></div>
+    <div class="offre" style="--c:var(--menthe)"><span class="gain">Réactivité</span><h3>Une réponse, pas un numéro de ticket</h3><p>Vous écrivez directement à celui qui a construit votre outil. Une question, un réglage : il connaît déjà votre dossier.</p></div>
+  </div>
 </div></section>
 
 <section class="ben" style="padding-top:20px"><div class="wrap">
